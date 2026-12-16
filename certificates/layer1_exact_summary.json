@@ -1,0 +1,22 @@
+{
+  "hadamard_metric_identity_cases": 408,
+  "phi_taylor_coefficients_verified": 61,
+  "gamma_fisher_threshold_cases": 20,
+  "critical_alpha_at_beta": "4",
+  "witness1_ratio": [
+    156250000,
+    387420489
+  ],
+  "witness2_ratio": [
+    3125,
+    4096
+  ],
+  "witness3_faithful_ratio": [
+    78539180755615234375,
+    295147905179352825856
+  ],
+  "pythagorean_cnot_verified": true,
+  "joint_convexity_verified": true,
+  "staircase_dims_checked": 7,
+  "binomial_pairs_checked": 248
+}

@@ -1,0 +1,6 @@
+name = "f3b_gsl"
+version = "0.1.0"
+defaultTargets = ["F3B"]
+
+[[lean_lib]]
+name = "F3B"

@@ -1,0 +1,1656 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\GammaDist}{\operatorname{Gamma}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\esssupp}{\operatorname{ess\,supp}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\SAraki}{S^{\mathrm{rel}}}
+\newcommand{\SII}{S_{\mathrm{II}_1}}
+\newcommand{\SIIinf}{S_{\mathrm{II}_\infty}}
+\newcommand{\DdS}{D_{\mathrm{dS}}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\1}{\mathbf{1}}
+
+\title{\textbf{The De Sitter Layer-Cake Divergence, the Universal Gumbel Constant \texorpdfstring{$1 - \log 2$}{1 - log 2},\\
+Petz-Metric Obstructions, and Non-Asymptotic GSL Bounds\\
+in Type \texorpdfstring{$\mathrm{II}$}{II} Modular Crossed Products}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four interconnected non-asymptotic theorems characterizing generalized entropy,
+monotonicity obstructions, and quantitative Generalized Second Law (GSL) bounds in modular
+crossed-product von Neumann algebras with half-bounded observer clocks ($H_C \ge q_0$, clock
+energy density $p_C := |g|^2$).
+First (Theorem~\ref{thm:nested_gsl}), in arbitrary von Neumann algebras (including Type
+$\mathrm{III}_1$ factors), we give a self-contained UCP-factorization proof of the single-algebra
+CLPW entropy sandwich $0 \le \Delta_{\mathrm{CLPW}}(\Phi, g) \le \chi_{\mathrm{mod}}(p_T; \Phi)$
+via two explicit normal unital completely positive (UCP) maps
+$\Ccal_{q_0} : \Mcal_0 \to \widehat{\Mcal}_{0,q_0}$ and $\Dcal_g : \widehat{\Mcal}_{0,q_0} \to \Mcal_0$
+factoring the modular dephasing channel $\Dcal_g \circ \Ccal_{q_0} = \Tcal_{p_T}$. For any
+\emph{modular-invariant} inclusion $\Mcal_1 \subset \Mcal_0$ ($\sigma_t^\psi(\Mcal_1) = \Mcal_1$,
+admitting a $\psi$-preserving Takesaki expectation $E_1$), these maps intertwine $E_1$ and
+$\widehat{E}_1$, yielding exact Type $\mathrm{II}_1 = \mathrm{II}_\infty$ GSL invariance, the
+two-sided attenuation sandwich
+$\Delta \SAraki_{\mathrm{QFT}}(\Phi \star p_T) \le \Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g) \le \Delta \SAraki_{\mathrm{QFT}}(\Phi)$,
+and a sharp spectral-bandwidth dichotomy: finite-bandwidth clocks ($\supp(g) \subset [q_0, q_0+\Lambda]$)
+exhibit exact GSL collapse ($\Delta S_{\mathrm{GSL}}^{(q_0)} = 0$) for excitations with Arveson
+modular gap exceeding $\Lambda$, whereas full-support half-line clocks ($g \neq 0$ a.e.\ on
+$[q_0,\infty)$) are strictly faithful by a Poisson-kernel approximate-identity proof.
+(By contrast, half-sided modular horizon-cut inclusions lack a $\psi$-preserving expectation on
+$\Mcal_0$ and are instead covered by our unconditional nested semifinite recovery floors and
+separate-dressing violation caps in Theorem~\ref{thm:restoration}.)
+Second (Theorem~\ref{thm:layer_cake}), for finite-dimensional algebras
+$\Mcal = \bigoplus_\alpha M_{d_\alpha}(\C)$ coupled to a continuous half-line clock $L^2([q_0,\infty))$,
+we prove an exact direct-integral staircase isomorphism
+$\widehat{\Mcal}_{q_0} \cong \int^\oplus P_{q_0}(y)\Mcal P_{q_0}(y)\,dy$. For the empty de Sitter
+exponential clock $g_1(q) = \sqrt{\beta} e^{-\beta(q-q_0)/2}\1_{[q_0,\infty)}(q)$, the fiber
+variable cancels on every spectral interval, yielding the closed-form \emph{de Sitter layer-cake
+divergence}
+$\DdS(\rho\|\sigma) := -\SII^{(q_0)}(\widehat{\Phi}_{g_1}) = \int_0^\infty \Tr(P(\lambda) A P(\lambda)\log(P(\lambda) A P(\lambda)))\,d\lambda$
+($A = \sigma^{-1/2}\rho\sigma^{-1/2}$, $P(\lambda) = \1_{[\lambda,\infty)}(\sigma)$), which is
+non-negative, faithful, degeneracy-invariant, and exactly ancilla-invariant
+($\DdS(\rho\otimes\tau\|\sigma\otimes\tau) = \DdS(\rho\|\sigma)$). Using an exact first-moment
+identity, Gibbs's inequality against $\Exp(2/\mu)$, and Holevo's barycenter bound, we prove the
+universal \emph{de Sitter Gumbel lower bound}
+$\DdS(\rho\|\sigma) \ge D(\Ecal_\rho(\rho)\|\Ecal_\rho(\sigma)) - (1 - \log 2)$ for every
+state $\rho$ (pure or mixed) and faithful $\sigma$ in every dimension $d \ge 1$ (reducing to
+$\DdS(|\psi\rangle\langle\psi|\|\sigma) \ge -2\log F(|\psi\rangle\langle\psi|,\sigma) - (1 - \log 2)$
+for pure states), and prove that the constant $1 - \log 2 \approx 0.30685281944$ is \emph{exact
+and sharp} as $d \to \infty$, attained asymptotically by the $\GammaDist(2, 1)$ quantile spectrum
+arising from exact Laplace deconvolution of the shifted Gumbel law $2 e^{-y - 2e^{-y}}$. We also
+derive the pure-state convolution identity $\Delta_{\mathrm{CLPW}}(|\psi\rangle\langle\psi|, g) = h(p_H * p_C) - h(p_C)$
+and an exact closed-form two-level GSL law with Boltzmann thermal-threshold asymmetry.
+Third (Theorem~\ref{thm:petz_obstruction}), computing the exact second-order Hessian of
+$D_g(\sigma+\varepsilon X\|\sigma)$ for arbitrary clocks $p_C = |g|^2$, we obtain the
+extended-valued Petz kernel $1/f_g(t) = \int_\R \phi(p_C(y), t^{-1} p_C(y - \beta^{-1}\log t))\,dy$
+with $\phi(a,b) = ab(\log a - \log b)/(a-b)$ ($f_g(t) = +\infty$ when supports separate, matching
+bandwidth blindness). For empty de Sitter, $f_{g_1}(t) = \max(t,1)$ lies strictly above the Petz
+arithmetic-mean ceiling $(t+1)/2$, placing $g_\sigma^{\mathrm{dS}}$ strictly below even the Bures/SLD
+metric by up to a factor of $2$. Via a $2\times 2$ Hadamard pinching identity, the pointwise bound
+$\phi(a,b) \le (a+b)/2 - (a-b)^2/(3(a+b))$ with Fatou's lemma, and a boundary-layer split for the
+$\GammaDist(\alpha,\gamma)$ family ($\alpha > 2$), we prove universal Petz-monotonicity
+obstructions for boundary jumps ($p_C(q_0^+) > 0$), smooth clocks with Fisher information
+$I_F(p_C) > \beta^2/2$ (with exact curvature $f_g''(1) = -1/6 + I_F(p_C)/(3\beta^2)$ yielding
+sharp thresholds $\sigma_E^* = \sqrt{2}/\beta$ for Gaussian and $\alpha^* = 4$ for $\GammaDist(\alpha,\beta)$),
+and all finite-thermal-MGF clocks. Explicit rational witnesses (including an interior faithful
+state and a $3$--$4$--$5$ Pythagorean CNOT partial-trace lift) certify strict non-monotonicity and
+failure of joint convexity for $\DdS$.
+Fourth (Theorem~\ref{thm:restoration}), we record the sharp fidelity, Pinsker, and binary-POVM
+recovery floors inside arbitrary nested semifinite inclusions, bound any separate-dressing
+non-monotonicity in arbitrary Type $\mathrm{III}_1$ algebras by $-\chi_{\mathrm{mod}}^{(0)}(p_T;\Phi)$
+(with an explicit finite-dimensional quadratic rate $\frac{1}{2}\sigma_T(g)^2 \|[H,\rho]\|_2\|[H,\log\rho]\|_2$),
+and apply Hayashi's spectral pinching inequality to prove many-body equipartition at rate
+$O((\log n)/n)$ and finite-$N$ restoration (certified by an exact $n=5 \to n=6$ sign flip).
+Algebraic, matrix, combinatorial, and interval-analytic cores are archived at
+\url{https://github.com/lluiseriksson/type-ii-crossed-product-gsl-obstructions-lean4} (\texttt{v1.0.0})
+with zero-float exact $\Q/\Z$ checks, $85$-dps \texttt{mpmath.iv} enclosures, \texttt{pytest -W error},
+and $27$ pure-\texttt{Init} Lean~4.36.0 integer/polynomial/combinatorial sub-lemmas in \texttt{\{propext, Quot.sound\}}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+
+In algebraic quantum field theory (AQFT), local subregion observable algebras in curved spacetime
+are generically hyperfinite Type $\mathrm{III}_1$ von Neumann factors, which possess neither a
+semifinite trace nor renormalized density operators. Witten~\cite{Witten2022} and Chandrasekaran,
+Longo, Penington, and Witten (CLPW)~\cite{CLPW2022} (together with~\cite{CPW2022,JSS2023,AliAhmadJefferson2023,KFLS2023,FJLRW2024,DEHK2024})
+showed that adjoining a dynamical observer clock with half-bounded Hamiltonian $H_C \ge q_0$
+converts the modular crossed product $\Ncal = \Mcal \rtimes_\alpha \R$ (Type $\mathrm{II}_\infty$)
+into a Type $\mathrm{II}_1$ factor $\widehat{\Mcal}_{q_0} = \Pi_{q_0}\Ncal\Pi_{q_0}$ carrying a
+unique normalized trace $\tau_{q_0}$, maximal-entropy vacuum $\rho_{\max} = \Pi_{q_0}$, and
+UV-finite generalized entropy $\SII^{(q_0)}(\widehat{\omega}) \le 0$. Subsequently, Ali and
+Suneeta~\cite{AliSuneeta2024} and Faulkner and Speranza~\cite{FaulknerSperanza2024} proved
+operator-algebraic versions of the Generalized Second Law (GSL) for cuts of Killing horizons by
+constructing nested ambient trace-preserving crossed-product inclusions
+$\widehat{\Mcal}_1 \subset \widehat{\Mcal}_0$ from half-sided modular inclusions
+($\sigma_t^\psi(\Mcal_1) \subset \Mcal_1$ for $t \le 0$) and invoking monotonicity of relative
+entropy.
+
+The exact relative-entropy decomposition
+$-\SII^{(q_0)}(\widehat{\Phi}_g) = \SAraki_{\widehat{\Mcal}_{q_0}}(\widehat{\Phi}_g\|\widehat{\psi}_g) + \DKL(p_C\|\Exp_{q_0}(\beta))$
+and the upper bound $\SAraki_{\widehat{\Mcal}_{q_0}}(\widehat{\Phi}_g\|\widehat{\psi}_g) \le \SAraki_\Mcal(\Phi\|\psi)$
+are already implicit in the exact crossed-product entropy formulas of
+CLPW~\cite{CLPW2022}, Jensen--Sorce--Speranza~\cite{JSS2023}, Ali~Ahmad--Jefferson~\cite{AliAhmadJefferson2023},
+and Kudler-Flam--Leutheusser--Satishchandran~\cite{KFLS2023} (see also~\cite{DEHK2024}), where
+in the semiclassical limit of a slowly varying clock wavefunction $g(q)$ the Type $\mathrm{II}_1$
+entropy approaches $-\SAraki_\Mcal(\Phi\|\psi) - \DKL(p_C \| \Exp_{q_0}(\beta))$ ($p_C := |g|^2$).
+Outside that asymptotic limit, however, the non-commutative discrepancy
+\begin{equation}
+\label{eq:single_clpw_def}
+\Delta_{\mathrm{CLPW}}(\Phi, g)
+:= \SII^{(q_0)}(\widehat{\Phi}_g) + \SAraki_\Mcal(\Phi\|\psi)
++ \DKL\!\bigl(p_C \,\big\|\, \Exp_{q_0}(\beta)\bigr)
+\end{equation}
+couples the observer's energy distribution $p_C$ to the non-commutativity between $\Phi$ and the
+modular flow of $\psi$. This paper investigates the exact non-asymptotic behavior of
+$\SII^{(q_0)}(\widehat{\Phi}_g)$ and its induced quantum divergence
+$D_g(\rho\|\sigma) := D(\rho\|\sigma) - \Delta_{\mathrm{CLPW}}(\rho, g)$ across four coupled
+structural problems:
+\begin{enumerate}
+\item \textbf{Self-contained UCP factorization and modular-invariant nested GSL bounds (Theorem~\ref{thm:nested_gsl}).}
+Using two elementary normal UCP maps factoring the modular dephasing channel
+$\Dcal_g \circ \Ccal_{q_0} = \Tcal_{p_T}$ in arbitrary von Neumann algebras (including Type
+$\mathrm{III}_1$ factors), we give a self-contained proof of the two-sided single-algebra sandwich
+$0 \le \Delta_{\mathrm{CLPW}}(\Phi, g) \le \chi_{\mathrm{mod}}(p_T; \Phi)$ (complementing the
+upper bound of~\cite{CLPW2022,JSS2023,AliAhmadJefferson2023,KFLS2023} and the note~\cite{Eriksson2026F3}).
+For \emph{modular-invariant} inclusions $\Mcal_1 \subset \Mcal_0$ ($\sigma_t^\psi(\Mcal_1) = \Mcal_1$,
+such as boost-invariant subregions, charge/fixed-point sectors, and energy-pinching channels),
+these maps intertwine the Takesaki expectations $E_1$ and $\widehat{E}_1$, yielding the nested
+GSL attenuation sandwich
+$\Delta\SAraki_{\mathrm{QFT}}(\Phi \star p_T) \le \Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g) \le \Delta\SAraki_{\mathrm{QFT}}(\Phi)$
+and an exact dichotomy between finite-bandwidth GSL blindness and full-support Poisson-kernel
+faithfulness. We emphasize that half-sided modular horizon-cut inclusions
+($\sigma_t^\psi(\Mcal_1) \subset \Mcal_1$ for $t \le 0$ only, as
+in~\cite{AliSuneeta2024,FaulknerSperanza2024}) do not admit a $\psi$-preserving expectation on
+$\Mcal_0$ and therefore fall outside Theorem~\ref{thm:nested_gsl}(b)--(c), being governed instead
+by the general nested semifinite recovery floors of Theorem~\ref{thm:restoration}(a) and the
+separate-dressing cap of Theorem~\ref{thm:restoration}(b).
+\item \textbf{Exact continuous-$\R$ spectrum, the de Sitter layer-cake divergence $\DdS$, and the universal Gumbel constant $1 - \log 2$ (Theorem~\ref{thm:layer_cake}).}
+For finite-dimensional systems coupled to a continuous half-line clock $L^2([q_0,\infty))$, an
+exact direct-integral staircase isomorphism yields a closed-form finite spectral-layer divergence
+$\DdS(\rho\|\sigma) := -\SII^{(q_0)}(\widehat{\Phi}_{g_1})$ for the empty de Sitter clock $g_1$.
+Whereas the integral representations of Umegaki relative entropy developed by Frenkel~\cite{Frenkel2023},
+Jen\v{c}ov\'a~\cite{Jencova2023}, and Hirche and Tomamichel~\cite{HircheTomamichel2023} slice the
+operator difference $\rho - \gamma\sigma$ by its positive part $(\rho - \gamma\sigma)_+$ and
+therefore automatically preserve data processing, $\DdS(\rho\|\sigma)$ slices \emph{only the
+reference state $\sigma$} via $P(\lambda) = \1_{[\lambda,\infty)}(\sigma)$. This structural
+difference explains both why $\DdS$ preserves exact ancilla invariance and why it violates general
+data processing, while nevertheless satisfying the \emph{exact, dimension-independent universal
+Gumbel lower bound}
+$\DdS(\rho\|\sigma) \ge D(\Ecal_\rho(\rho)\|\Ecal_\rho(\sigma)) - (1 - \log 2)$ for all pure and
+mixed states $\rho$, with sharp supremum gap $1 - \log 2 \approx 0.30685281944$ attained
+asymptotically by $\GammaDist(2, 1)$ quantile spectra.
+\item \textbf{Crossed-product Petz kernel $f_g$, curvature transition at $I_F(p_C) = \beta^2/2$, and non-monotonicity witnesses (Theorem~\ref{thm:petz_obstruction}).}
+Computing the exact second-order Hessian of $D_g(\sigma+\varepsilon X\|\sigma)$ for arbitrary
+clocks $p_C = |g|^2$ produces an extended-valued Petz kernel $f_g : (0,\infty) \to (0,\infty]$.
+For the empty de Sitter clock, $f_{g_1}(t) = \max(t, 1)$ strictly violates Petz's operator-monotone
+arithmetic-mean ceiling $(t+1)/2$~\cite{Petz1996} by up to a factor of $2$, placing
+$g_\sigma^{\mathrm{dS}}$ strictly below even the Bures/SLD quantum Fisher metric. We prove
+universal Petz-monotonicity obstructions for boundary-jump clocks, smooth clocks with
+$I_F(p_C) > \beta^2/2$ (including a rigorous boundary-layer proof of the sharp threshold
+$\alpha^* = 4$ for $\GammaDist(\alpha,\beta)$), and all finite-thermal-MGF clocks, and construct
+explicit rational pure, interior faithful, $3$--$4$--$5$ Pythagorean CNOT partial-trace, and
+joint-convexity counterexamples. This demonstrates rigorously why naive separate modular dressing of non-modular-invariant
+subalgebras fails to preserve monotonicity of generalized entropy across generic observer clocks
+(being governed by the non-monotone divergence $D_g$ rather than by a nested subalgebra
+restriction), clarifying the structural role played by ambient trace-preserving nesting in
+Faulkner--Speranza~\cite{FaulknerSperanza2024} and Ali--Suneeta~\cite{AliSuneeta2024}.
+\item \textbf{Nested recovery floors, separate-dressing violation caps, and many-body restoration (Theorem~\ref{thm:restoration}).}
+Inside any nested semifinite inclusion $\widehat{\Mcal}_1 \subset \widehat{\Mcal}_0$ with
+semifinite trace restriction, Umegaki--Takesaki expectation yields sharp Pinsker, fidelity, and
+binary-POVM GSL floors. For separate dressing across arbitrary non-modular-invariant inclusions,
+non-monotonicity is universally capped by $-\chi_{\mathrm{mod}}^{(0)}(p_T;\Phi)$ (bounded
+quadratically in $\sigma_T(g)$ on faithful finite-dimensional states) and heals at finite $N$
+on $n$-copy tensor powers via Hayashi's spectral pinching inequality~\cite{Hayashi2002}.
+\end{enumerate}
+
+Table~\ref{tab:overview} summarizes the algebraic scope and verification layers of all four theorems.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Overview of the four main theorems of this paper and their exact mathematical scope.}
+\label{tab:overview}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+\textbf{Result} & \textbf{Algebraic Setting} & \textbf{Headline Non-Asymptotic Statement} & \textbf{Verification} \\
+\midrule
+Theorem~\ref{thm:nested_gsl} & Arbitrary vN algebras (incl.\ Type $\mathrm{III}_1$), modular-invariant $\Mcal_1 \subset \Mcal_0$ & Self-contained UCP factorization $\Dcal_g \circ \Ccal_{q_0} = \Tcal_{p_T}$; single-algebra \& nested GSL sandwiches; Type $\mathrm{II}_1 = \mathrm{II}_\infty$ invariance; bandwidth blindness vs.\ Poisson faithfulness & Analytic proof + continuous-$\R$ quadrature tests \\
+\addlinespace
+Theorem~\ref{thm:layer_cake} & Finite-dim.\ $\Mcal = \bigoplus_\alpha M_{d_\alpha}(\C)$ ($H \in \Mcal$) with continuous clock $L^2([q_0,\infty))$ & Direct-integral staircase isomorphism; de Sitter layer-cake divergence $\DdS(\rho\|\sigma)$ \& ancilla invariance; sharp universal Gumbel constant $1-\log 2$ for all pure/mixed states; two-level thermal asymmetry & Layer~1 $\Q/\Z$, Layer~2 85-dps \texttt{iv}, Lean~4 telescoping sum \\
+\addlinespace
+Theorem~\ref{thm:petz_obstruction} & Arbitrary clocks $g \in L^2(\R)$ on $M_d(\C)$ and non-modular-invariant channels & Extended-valued Petz kernel $f_g(t)$; empty de Sitter $f_{g_1}(t)=\max(t,1)>(t+1)/2$; three universal Petz obstructions ($p_C(q_0^+)>0$, $I_F>\beta^2/2$ with sharp $\alpha^*=4$, finite MGF); pure, faithful, CNOT, and joint-convexity witnesses & Layer~1 $\Q/\Z$, Layer~2 85-dps \texttt{iv}, Lean~4 \texttt{PhiInequality} \& \texttt{DeSitterWitnesses} \\
+\addlinespace
+Theorem~\ref{thm:restoration} & Nested semifinite inclusions; arbitrary Type $\mathrm{III}_1$ separate dressing; $M_d(\C)^{\otimes n}$ & Pinsker, fidelity, and binary-POVM GSL floors; universal cap $-\chi_{\mathrm{mod}}^{(0)}$ with explicit $\frac{1}{2}\sigma_T^2$ rate; Hayashi equipartition $O((\log n)/n)$ \& finite-$N$ restoration ($n^*=6$, $n_{\mathrm{univ}}=25$) & Layer~1 $\Q/\Z$, Layer~2 85-dps \texttt{iv}, Lean~4 \texttt{Pinching\-Restoration} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Conventions and Crossed-Product Normalization}
+\label{sec:conventions}
+
+Let $(\Mcal, \psi)$ be a von Neumann algebra in standard form on a Hilbert space $\Hcal$ with cyclic
+and separating vector $\Omega \in \Hcal$ implementing the faithful normal state
+$\psi(a) = \langle \Omega, a \Omega \rangle$. Let $\Delta_\psi$ be the Tomita--Takesaki modular
+operator, $h_\psi := -\log\Delta_\psi$ the modular Hamiltonian ($\Delta_\psi = e^{-h_\psi}$), and
+$\sigma_t^\psi(a) = \Delta_\psi^{it} a \Delta_\psi^{-it}$ the modular automorphism group. Fix an
+inverse temperature $\beta > 0$ and define the physical Heisenberg evolution
+\begin{equation}
+\label{eq:alpha_flow}
+\alpha_s(a) := \sigma_{-s/\beta}^\psi(a) = \Delta_\psi^{-is/\beta} a \Delta_\psi^{is/\beta}
+= e^{i (s/\beta) h_\psi} a e^{-i (s/\beta) h_\psi}, \qquad s \in \R.
+\end{equation}
+For $\Mcal = M_d(\C)$ with faithful Gibbs state $\rho_\psi = Z^{-1} e^{-\beta H}$, we have
+$\Delta_\psi(a) = e^{-\beta H} a e^{\beta H}$, $\alpha_s(a) = e^{isH} a e^{-isH}$, and the
+$\beta$-KMS relation $\psi(a \alpha_{i\beta}(b)) = \psi(ba)$.
+
+On the observer Hilbert space $L^2(\R_q)$, let $q$ be multiplication by observer energy and
+$p = -i\partial_q$ its canonical conjugate ($[q, p] = i$, $(e^{iap} g)(q) = g(q+a)$). With the
+Fourier convention
+\begin{equation}
+\label{eq:fourier_conv}
+\widehat{g}(t) := \frac{1}{\sqrt{2\pi}} \int_{\R} e^{-itq} g(q)\,dq,
+\qquad
+g(q) = \frac{1}{\sqrt{2\pi}} \int_{\R} e^{itq} \widehat{g}(t)\,dt,
+\end{equation}
+$p$ acts in Fourier space as multiplication by $+t$. The dressed modular crossed product on
+$\Hcal \otimes L^2(\R_q)$ is
+\begin{equation}
+\label{eq:crossed_product_def}
+\Ncal := \Mcal \rtimes_\alpha \R
+= \bigl\{ \alpha_{+p}(a),\; \1 \otimes e^{isq} : a \in \Mcal,\; s \in \R \bigr\}'',
+\end{equation}
+where $\alpha_{+p}(a) := e^{i p \otimes h_\psi/\beta}(a \otimes \1)e^{-i p \otimes h_\psi/\beta}$
+satisfies the Weyl covariance relation
+$e^{isq} \alpha_{+p}(a) e^{-isq} = \alpha_{+p}(\alpha_{-s}(a))$ (since $e^{isq} p e^{-isq} = p - s$).
+Conjugating $\Ncal$ by the unitary $W := e^{-i p \otimes h_\psi/\beta}$ maps $\alpha_{+p}(a) \mapsto a \otimes \1$
+and $\1 \otimes e^{isq} \mapsto e^{is(q - h_\psi/\beta)}$ (since $(e^{iap} q e^{-iap}) = q + a$),
+yielding the undressed presentation
+$W \Ncal W^* = \{a \otimes \1,\; e^{is(q - h_\psi/\beta)} : a \in \Mcal,\, s \in \R\}''$.
+The canonical faithful normal semifinite trace $\tau_{q_0}$ on $\Ncal$ (normalized at cutoff
+$q_0 \in \R$) is defined from the Takesaki dual weight $\widetilde{\psi}$~\cite{Takesaki1973,Haagerup1978} by
+\begin{equation}
+\label{eq:trace_norm}
+\tau_{q_0}(\hat{x}) := \beta e^{\beta q_0} \widetilde{\psi}\!\bigl(e^{-\beta q/2} \hat{x} e^{-\beta q/2}\bigr),
+\end{equation}
+so that $\tau_{q_0}(h_1(q)^* \alpha_{+p}(a) h_2(q)) = \beta e^{\beta q_0} \psi(a) \int_{\R} e^{-\beta q} \overline{h_1(q)} h_2(q)\,dq$
+for $a \in \Mcal$ and $h_1, h_2 \in L^2(\R, e^{-\beta q}\,dq)$.
+For the positive-observer-energy projection $\Pi_{q_0} := \1 \otimes \1_{[q_0,\infty)}(q) \in \Ncal$,
+we have $\tau_{q_0}(\Pi_{q_0}) = 1$, so $\widehat{\Mcal}_{q_0} := \Pi_{q_0} \Ncal \Pi_{q_0}$ is a
+finite von Neumann algebra (a Type $\mathrm{II}_1$ factor whenever $\Mcal$ is Type
+$\mathrm{III}_1$~\cite{CLPW2022}) with tracial state $\tau_{q_0}|_{\widehat{\Mcal}_{q_0}}$. For any
+normal state $\widehat{\omega}$ on $\widehat{\Mcal}_{q_0}$ with Radon--Nikodym operator
+$\widehat{\rho} \in L^1(\widehat{\Mcal}_{q_0}, \tau_{q_0})_+$, its Type $\mathrm{II}_1$ entropy is
+\begin{equation}
+\label{eq:sii1_def}
+\SII^{(q_0)}(\widehat{\omega}) := -\tau_{q_0}(\widehat{\rho}\log\widehat{\rho})
+= -\SAraki_{\widehat{\Mcal}_{q_0}}(\widehat{\omega} \,\|\, \tau_{q_0}) \;\le\; 0,
+\end{equation}
+where $\SAraki_{\Acal}(\omega\|\sigma) \in [0,\infty]$ is Araki's relative entropy for pairs of
+normal states~\cite{Araki1976,OhyaPetz1993} (for a normal state $\omega$ relative to an infinite
+faithful normal semifinite weight $\varphi$, Araki's relative entropy takes values in
+$(-\infty,\infty]$; see~\cite[Ch.~5]{OhyaPetz1993}).
+For any normalized clock wavefunction $g \in L^2([q_0,\infty))$ ($\|g\|_2 = 1$), we write
+$p_C(q) := |g(q)|^2$ for its energy density, $p_T(t) := |\widehat{g}(t)|^2$ for its time-spread
+density, $\Exp_{q_0}(\beta)(q) := \beta e^{-\beta(q-q_0)}\1_{[q_0,\infty)}(q)$ for the empty de
+Sitter clock density implemented by $g_1(q) := \sqrt{\beta} e^{-\beta(q-q_0)/2}\1_{[q_0,\infty)}(q)$,
+and $\Tcal_{p_T}(a) := \int_{\R} \alpha_{+t}(a) p_T(t)\,dt$ (with $(\Phi\star p_T)(a) := \Phi(\Tcal_{p_T}(a))$)
+for the normal UCP modular dephasing channel ($\psi \circ \Tcal_{p_T} = \psi$).
+
+\section{Theorem 1: Self-Contained Crossed-Product Sandwiches, Nested GSL Attenuation, and Bandwidth Dichotomy}
+\label{sec:thm1}
+
+Let $\Mcal_1 \subset \Mcal_0$ be a modular-invariant von Neumann subalgebra of $(\Mcal_0, \psi)$,
+meaning $\sigma_t^\psi(\Mcal_1) = \Mcal_1$ for all $t \in \R$. By Takesaki's theorem~\cite{Takesaki1972},
+there is a unique faithful normal $\psi$-preserving conditional expectation $E_1 : \Mcal_0 \to \Mcal_1$,
+and $E_1 \circ \alpha_t = \alpha_t \circ E_1$ for all $t \in \R$. Equivariance lifts $E_1$ to a
+unique $\tau_{q_0}$-preserving normal conditional expectation $\widetilde{E}_1 : \Ncal_0 \to \Ncal_1$
+on $\Ncal_j := \Mcal_j \rtimes_\alpha \R$ satisfying
+$\widetilde{E}_1(f_1(q)^* \alpha_{+p}(a) f_2(q)) = f_1(q)^* \alpha_{+p}(E_1(a)) f_2(q)$; since
+$\Pi_{q_0} \in \Ncal_1$, its restriction $\widehat{E}_1 := \widetilde{E}_1|_{\widehat{\Mcal}_{0,q_0}} : \widehat{\Mcal}_{0,q_0} \to \widehat{\Mcal}_{1,q_0}$
+is the unique $\tau_{q_0}$-preserving normal conditional expectation on the Type $\mathrm{II}_1$
+inclusion $\widehat{\Mcal}_{1,q_0} \subset \widehat{\Mcal}_{0,q_0}$.
+
+For any normal state $\Phi$ on $\Mcal_0$ ($\Phi_1 := \Phi|_{\Mcal_1}$, $\psi_1 := \psi|_{\Mcal_1}$)
+and $g \in L^2([q_0,\infty))$ ($\|g\|_2 = 1$), write
+$\widetilde{\Phi}_g := (\Phi \otimes |g\rangle\langle g|)|_{\Ncal_0}$,
+$\widehat{\Phi}_g := \widetilde{\Phi}_g|_{\widehat{\Mcal}_{0,q_0}}$ (with restrictions
+$\widetilde{\Phi}_{g,1}$ and $\widehat{\Phi}_{g,1}$),
+$\chi_{\mathrm{mod}}^{(j)}(p_T; \Phi_j) := \SAraki_{\Mcal_j}(\Phi_j\|\psi_j) - \SAraki_{\Mcal_j}(\Phi_j \star p_T\|\psi_j)$,
+\begin{align}
+\Delta \SAraki_{\mathrm{QFT}}(\Phi) &:= \SAraki_{\Mcal_0}(\Phi\|\psi) - \SAraki_{\Mcal_1}(\Phi_1\|\psi_1)
+= \SAraki_{\Mcal_0}(\Phi \,\|\, \Phi_1 \circ E_1), \label{eq:dsrel_qft} \\
+\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g) &:= \SII^{(q_0)}(\widehat{\Phi}_{g,1}) - \SII^{(q_0)}(\widehat{\Phi}_g),
+\qquad
+\Delta S_{\mathrm{GSL}}^{(\mathrm{II}_\infty)}(\widetilde{\Phi}_g) := \SIIinf(\widetilde{\Phi}_{g,1}) - \SIIinf(\widetilde{\Phi}_g), \label{eq:dsgsl_def}
+\end{align}
+where $\SIIinf(\widetilde{\omega}) := -\SAraki_{\Ncal}(\widetilde{\omega}\|\tau_{q_0}) \in [-\infty,\infty)$
+uses Araki's relative entropy against the infinite faithful normal semifinite weight $\tau_{q_0}$
+on $\Ncal$~\cite[Ch.~5]{OhyaPetz1993}, so that
+$\SIIinf(\widetilde{\omega}) = \SII^{(q_0)}(\widehat{\omega}) \in (-\infty, 0]$ whenever
+$\widetilde{\omega}(\Pi_{q_0}) = 1$ and $\SAraki_{\widehat{\Mcal}_{q_0}}(\widehat{\omega}\|\tau_{q_0}) < \infty$. Recall that the Arveson modular
+spectrum~\cite{Arveson1974} $\Spec_\alpha(\delta\Phi) \subset \R$ of a bounded normal functional
+$\delta\Phi \in (\Mcal_0)_*$ is the complement of all open sets $U \subset \R$ such that
+$\int_{\R} \delta\Phi(\alpha_{+t}(a)) h(t)\,dt = 0$ for all $a \in \Mcal_0$ and all $h \in L^1(\R)$
+whose Fourier transform $\widetilde{h}(\omega) := \int_{\R} e^{-i\omega t} h(t)\,dt$ has compact
+support in $U$.
+
+\begin{theorem}[Self-Contained Crossed-Product Sandwiches, Nested GSL Attenuation, and Bandwidth Dichotomy]
+\label{thm:nested_gsl}
+\leavevmode
+Let $\Mcal_1 \subset \Mcal_0$ be a modular-invariant inclusion of arbitrary von Neumann algebras
+with faithful normal state $\psi$, $\beta > 0$, and Takesaki expectation $E_1 : \Mcal_0 \to \Mcal_1$.
+Let $g \in L^2([q_0,\infty))$ satisfy $\|g\|_2 = 1$, with $p_C = |g|^2$, $p_T = |\widehat{g}|^2$,
+and $S := \esssupp(g) \subset [q_0,\infty)$.
+\begin{enumerate}
+\item[(a)] \textbf{Commuting UCP factorization and self-contained single-algebra CLPW sandwich.}
+Define $V_g : \Hcal \to \Hcal \otimes L^2([q_0,\infty))$ by $V_g \xi := \xi \otimes g$, and set
+\begin{equation}
+\label{eq:ucp_maps}
+\Ccal_{q_0}(a) := \Pi_{q_0} \alpha_{+p}(a) \Pi_{q_0} \quad (a \in \Mcal_0),
+\qquad
+\Dcal_g(\hat{x}) := V_g^* \hat{x} V_g \quad (\hat{x} \in \widehat{\Mcal}_{0,q_0}).
+\end{equation}
+Then $\Ccal_{q_0} : \Mcal_0 \to \widehat{\Mcal}_{0,q_0}$ and $\Dcal_g : \widehat{\Mcal}_{0,q_0} \to \Mcal_0$
+are normal UCP maps satisfying
+\begin{equation}
+\label{eq:commuting_diagram}
+\Dcal_g \circ \Ccal_{q_0} = \Tcal_{p_T},
+\qquad
+\widehat{E}_1 \circ \Ccal_{q_0} = \Ccal_{q_0} \circ E_1,
+\qquad
+\Dcal_g \circ \widehat{E}_1 = E_1 \circ \Dcal_g.
+\end{equation}
+Moreover, for every normal state $\Phi$ on $\Mcal_0$ with finite
+$\SAraki_{\Mcal_0}(\Phi\|\psi)$ and finite Kullback--Leibler divergence
+$\DKL(p_C \| \Exp_{q_0}(\beta))$,
+\begin{equation}
+\label{eq:self_contained_clpw}
+\SAraki_{\Mcal_0}(\Phi \star p_T \| \psi)
+\;\le\; -\SII^{(q_0)}(\widehat{\Phi}_g) - \DKL(p_C \| \Exp_{q_0}(\beta))
+\;\le\; \SAraki_{\Mcal_0}(\Phi \| \psi),
+\end{equation}
+equivalently $0 \le \Delta_{\mathrm{CLPW}}(\Phi, g) \le \chi_{\mathrm{mod}}^{(0)}(p_T; \Phi)$.
+
+\item[(b)] \textbf{Exact Type $\mathrm{II}_1 = \mathrm{II}_\infty$ GSL invariance and two-sided attenuation sandwich.}
+Under the finiteness hypotheses of~(a),
+\begin{equation}
+\label{eq:gsl_invariance}
+\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g)
+= \Delta S_{\mathrm{GSL}}^{(\mathrm{II}_\infty)}(\widetilde{\Phi}_g)
+= \SAraki_{\widehat{\Mcal}_{0,q_0}}\!\bigl(\widehat{\Phi}_g \,\big\|\, \widehat{\Phi}_{g,1} \circ \widehat{E}_1\bigr)
+\;\ge\; 0,
+\end{equation}
+and the Type $\mathrm{II}_1$ GSL entropy production satisfies
+\begin{equation}
+\label{eq:gsl_sandwich}
+\Delta \SAraki_{\mathrm{QFT}}(\Phi \star p_T)
+\;\le\; \Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g)
+\;\le\; \Delta \SAraki_{\mathrm{QFT}}(\Phi).
+\end{equation}
+Equivalently, $0 \le \Delta_{\mathrm{CLPW}}^{(1)}(\Phi, g) \le \Delta_{\mathrm{CLPW}}^{(0)}(\Phi, g)$
+and the GSL attenuation deficit satisfies
+\begin{equation}
+\label{eq:gsl_deficit}
+0 \;\le\; \delta_{\mathrm{GSL}}(\Phi, g)
+:= \Delta \SAraki_{\mathrm{QFT}}(\Phi) - \Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g)
+\;\le\; \chi_{\mathrm{mod}}^{(0)}(p_T; \Phi) - \chi_{\mathrm{mod}}^{(1)}(p_T; \Phi_1).
+\end{equation}
+In particular, finite observer energy fluctuations never amplify the GSL jump relative to
+$\Delta\SAraki_{\mathrm{QFT}}(\Phi)$.
+
+\item[(c)] \textbf{Exact spectral-bandwidth blindness vs.\ full-support faithfulness dichotomy.}
+Under the finiteness hypotheses of~(a), let $\delta\Phi := \Phi - \Phi_1 \circ E_1 \in (\Mcal_0)_*$
+and $\Delta(S) := \overline{S - S} \subset \R$.
+\begin{enumerate}
+\item[(i)] \emph{(Exact GSL blindness.)} If $\Spec_\alpha(\delta\Phi) \cap \Delta(S) = \emptyset$
+(in particular, if $\supp(g) \subset [q_0, q_0+\Lambda]$ and
+$\Spec_\alpha(\delta\Phi) \subset (-\infty, -\Lambda) \cup (\Lambda, \infty)$), then
+$\widehat{\Phi}_g = \widehat{\Phi}_{g,1} \circ \widehat{E}_1$ identically on $\widehat{\Mcal}_{0,q_0}$
+and $\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g) = 0$, even when $\Delta\SAraki_{\mathrm{QFT}}(\Phi)$
+is arbitrarily large.
+\item[(ii)] \emph{(Full-support faithfulness.)} Conversely, if $g(q) \neq 0$ for Lebesgue-almost
+every $q \in [q_0,\infty)$, then $\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g) = 0$ if and
+only if $\Phi = \Phi_1 \circ E_1$ (equivalently $\Delta\SAraki_{\mathrm{QFT}}(\Phi) = 0$).
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Normality, complete positivity, and unitality of $\Ccal_{q_0}(a) = \Pi_{q_0}\alpha_{+p}(a)\Pi_{q_0}$
+are immediate. For any $a' \in \Mcal_0'$, since $\alpha_{+t}(a) \in \Mcal_0$ for all $t \in \R$,
+$a' \otimes \1$ commutes with $\widehat{\Mcal}_{0,q_0}$, so
+$a' \Dcal_g(\hat{x}) = V_g^*(a'\otimes\1)\hat{x}V_g = \Dcal_g(\hat{x})a'$; by von Neumann's
+bicommutant theorem $\Dcal_g(\hat{x}) \in \Mcal_0'' = \Mcal_0$, and $V_g^*\Pi_{q_0}V_g = \|g\|_2^2 \1 = \1$,
+so $\Dcal_g$ is normal and UCP. Since $\Pi_{q_0} g = g$,
+$\langle \xi, \Dcal_g(\Ccal_{q_0}(a))\eta \rangle = \int_\R \langle\xi, \alpha_{+t}(a)\eta\rangle |\widehat{g}(t)|^2\,dt = \langle\xi, \Tcal_{p_T}(a)\eta\rangle$,
+giving $\Dcal_g \circ \Ccal_{q_0} = \Tcal_{p_T}$. Next,
+$\widehat{E}_1(\Ccal_{q_0}(a)) = \Pi_{q_0}\alpha_{+p}(E_1(a))\Pi_{q_0} = \Ccal_{q_0}(E_1(a))$.
+By the Weyl covariance relation $e^{isq}\alpha_{+p}(a)e^{-isq} = \alpha_{+p}(\alpha_{-s}(a))$,
+the linear span of $\{\alpha_{+p}(a) e^{isq} : a \in \Mcal_0,\, s \in \R\}$ is an ultraweakly dense
+$*$-subalgebra of $\Ncal_0$. Compressing by the ultraweakly continuous map
+$x \mapsto \Pi_{q_0} x \Pi_{q_0}$ onto $\widehat{\Mcal}_{0,q_0}$ shows that the linear span of the
+generators $\hat{x} = \Pi_{q_0} f_1(q)^* \alpha_{+p}(a) f_2(q) \Pi_{q_0}$ ($a \in \Mcal_0$,
+$f_1, f_2 \in L^\infty([q_0,\infty))$) is ultraweakly dense in $\widehat{\Mcal}_{0,q_0}$. On any
+such generator $\hat{x}$, moving $f_1(q)^*$ to the left vector in $V_g^* \hat{x} V_g$ gives
+\begin{equation}
+\label{eq:D_g_generator}
+\Dcal_g(\hat{x}) = \int_{\R} \alpha_{+t}(a)\, h_{f_1,f_2}(t)\,dt,
+\qquad
+h_{f_1,f_2}(t) := \overline{\widehat{(f_1 g)}(t)}\,\widehat{(f_2 g)}(t) \in L^1(\R),
+\end{equation}
+as an ultraweak integral in $\Mcal_0$. Because $E_1$ is normal and commutes with $\alpha_{+t}$,
+$E_1(\Dcal_g(\hat{x})) = \Dcal_g(\widehat{E}_1(\hat{x}))$ on every generator, and hence on all of
+$\widehat{\Mcal}_{0,q_0}$ by ultraweak linearity and continuity, proving~\eqref{eq:commuting_diagram}.
+
+To prove~\eqref{eq:self_contained_clpw} self-containedly, let
+$\widehat{\psi}_g := (\psi \otimes |g\rangle\langle g|)|_{\widehat{\Mcal}_{0,q_0}}$,
+$u(q) := p_C(q) / \Exp_{q_0}(\beta)(q) \in L^1([q_0,\infty), \Exp_{q_0}(\beta))_+$, and
+$P_{S_0} := \1 \otimes \1_{S_0}(q) \in \widehat{\Mcal}_{0,q_0}$ where
+$S_0 := \{q \ge q_0 : u(q) > 0\}$.
+On every generator $\hat{x} = \Pi_{q_0} f_1(q)^* \alpha_{+p}(a) f_2(q) \Pi_{q_0}$, since
+$\psi(\alpha_{+t}(a)) = \psi(a)$, Plancherel's theorem and the trace formula~\eqref{eq:trace_norm} give
+\begin{align*}
+\widehat{\psi}_g(\hat{x})
+&= \psi(a) \int_{q_0}^\infty \overline{f_1(q)} f_2(q) p_C(q)\,dq \\
+&= \beta e^{\beta q_0} \psi(a) \int_{q_0}^\infty e^{-\beta q} u(q) \overline{f_1(q)} f_2(q)\,dq
+= \tau_{q_0}\!\bigl(u(q)^{1/2} \hat{x} u(q)^{1/2}\bigr).
+\end{align*}
+Thus $u(q)$ is the exact Radon--Nikodym operator $d\widehat{\psi}_g / d\tau_{q_0}$ in
+$L^1(\widehat{\Mcal}_{0,q_0}, \tau_{q_0})_+$. Since $\widehat{\Phi}_g(P_{S_0}) = \widehat{\psi}_g(P_{S_0}) = 1$,
+both states live on the corner $P_{S_0} \widehat{\Mcal}_{0,q_0} P_{S_0}$, where $u(q)$ is faithful
+and implements $(D\widehat{\psi}_g : D\tau_{q_0})_t = u(q)^{it}$. Letting $Q_n := \1 \otimes \1_{[1/n, n]}(u(q)) \uparrow P_{S_0}$, consider the increasing net of
+\emph{unital} von Neumann subalgebras
+$\Acal_n := Q_n \widehat{\Mcal}_{0,q_0} Q_n \oplus \C(P_{S_0} - Q_n) \subset P_{S_0} \widehat{\Mcal}_{0,q_0} P_{S_0}$
+(whose union is ultraweakly dense in $P_{S_0} \widehat{\Mcal}_{0,q_0} P_{S_0}$). On each $\Acal_n$,
+$\widehat{\psi}_g|_{\Acal_n}$ has bounded, strictly positive Radon--Nikodym density
+$u_n := u(q) Q_n + (c_n'/t_n)(P_{S_0} - Q_n)$ against $\tau_{q_0}|_{\Acal_n}$ (where
+$c_n := \widehat{\Phi}_g(P_{S_0}-Q_n) = \int_{S_0\setminus Q_n} p_C\,dq$,
+$c_n' := \widehat{\psi}_g(P_{S_0}-Q_n) = c_n$, and
+$t_n := \tau_{q_0}(P_{S_0}-Q_n) = \int_{S_0\setminus Q_n} \Exp_{q_0}(\beta)\,dq$, omitting the
+complementary atom whenever $t_n = 0$). Applying Araki's change-of-reference identity~\cite[Prop.~5.23]{OhyaPetz1993}
+on each unital subalgebra $\Acal_n$ gives
+\[
+\SAraki_{\Acal_n}(\widehat{\Phi}_g \| \tau_{q_0})
+= \SAraki_{\Acal_n}(\widehat{\Phi}_g \| \widehat{\psi}_g)
++ \int_{Q_n} p_C(q)\log u(q)\,dq + c_n\log\frac{c_n}{t_n}.
+\]
+Because $p_C\log u \in L^1(S_0)$ (from $\DKL(p_C \| \Exp_{q_0}(\beta)) < \infty$), dominated
+convergence yields $\int_{Q_n} p_C\log u\,dq \to \DKL(p_C \| \Exp_{q_0}(\beta))$, while
+$c_n - t_n \le c_n\log(c_n/t_n) \le \int_{S_0\setminus Q_n} p_C\log u\,dq$ (by $x\log(x/y) \ge x-y$
+and the classical log-sum inequality) forces $c_n\log(c_n/t_n) \to 0$. Applying martingale
+convergence of relative entropy along the increasing unital subalgebras $\Acal_n$~\cite[Cor.~5.12]{OhyaPetz1993}
+to both sides yields
+\[
+-\SII^{(q_0)}(\widehat{\Phi}_g) = \SAraki_{\widehat{\Mcal}_{0,q_0}}(\widehat{\Phi}_g \| \tau_{q_0})
+= \SAraki_{\widehat{\Mcal}_{0,q_0}}(\widehat{\Phi}_g \| \widehat{\psi}_g)
++ \DKL(p_C \| \Exp_{q_0}(\beta)).
+\]
+Now $\widehat{\Phi}_g = \Phi \circ \Dcal_g$, $\widehat{\psi}_g = \psi \circ \Dcal_g$,
+$\widehat{\Phi}_g \circ \Ccal_{q_0} = \Phi \star p_T$, and
+$\widehat{\psi}_g \circ \Ccal_{q_0} = \psi \star p_T = \psi$. Applying Uhlmann--Petz data
+processing~\cite{Uhlmann1977,Petz1986} to $\Ccal_{q_0}$ and $\Dcal_g$ gives
+$\SAraki_{\Mcal_0}(\Phi \star p_T \| \psi) \le \SAraki_{\widehat{\Mcal}_{0,q_0}}(\widehat{\Phi}_g \| \widehat{\psi}_g) \le \SAraki_{\Mcal_0}(\Phi \| \psi)$,
+which is~\eqref{eq:self_contained_clpw}.
+
+\emph{(b)} Under the finiteness hypotheses of~(a), both $\SAraki_{\widehat{\Mcal}_{0,q_0}}(\widehat{\Phi}_g\|\tau_{q_0})$
+and $\SAraki_{\widehat{\Mcal}_{1,q_0}}(\widehat{\Phi}_{g,1}\|\tau_{q_0})$ are finite, and since
+$\widetilde{\Phi}_g(\Pi_{q_0}) = \widetilde{\Phi}_{g,1}(\Pi_{q_0}) = 1$, both semifinite-weight
+relative entropies $\SAraki_{\Ncal_0}(\widetilde{\Phi}_g\|\tau_{q_0})$ and
+$\SAraki_{\Ncal_1}(\widetilde{\Phi}_{g,1}\|\tau_{q_0})$ are finite and equal to their
+Type $\mathrm{II}_1$ counterparts. Because $\widehat{E}_1$ preserves the finite trace $\tau_{q_0}$
+and $\widetilde{E}_1$ preserves the semifinite weight $\tau_{q_0}$, the relative-entropy chain
+rule for conditional expectations preserving a faithful normal semifinite
+weight~\cite[Thm.~5.15 and Cor.~5.20]{OhyaPetz1993} gives
+$\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g) = \SAraki_{\widehat{\Mcal}_{0,q_0}}(\widehat{\Phi}_g \| \widehat{\Phi}_{g,1}\circ\widehat{E}_1)$
+and $\Delta S_{\mathrm{GSL}}^{(\mathrm{II}_\infty)}(\widetilde{\Phi}_g) = \SAraki_{\Ncal_0}(\widetilde{\Phi}_g \| \widetilde{\Phi}_{g,1}\circ\widetilde{E}_1)$.
+Since $\Pi_{q_0} \in \Ncal_1 \subset \Ncal_0$ satisfies
+$\widetilde{\Phi}_g(\Pi_{q_0}) = (\widetilde{\Phi}_{g,1}\circ\widetilde{E}_1)(\Pi_{q_0}) = 1$,
+the support projections of both states satisfy
+$s(\widetilde{\Phi}_g) \le \Pi_{q_0}$ and $s(\widetilde{\Phi}_{g,1}\circ\widetilde{E}_1) \le \Pi_{q_0}$;
+applying Uhlmann--Petz monotonicity to the inclusion
+$\widehat{\Mcal}_{0,q_0} \oplus \C\Pi_{q_0}^\perp \subset \Ncal_0$ and to the normal UCP
+compression $x \mapsto \Pi_{q_0} x \Pi_{q_0}$ proves~\eqref{eq:gsl_invariance}. By~\eqref{eq:commuting_diagram},
+$\widehat{\Phi}_{g,1} \circ \widehat{E}_1 = (\Phi_1 \circ E_1) \circ \Dcal_g$ and
+$(\widehat{\Phi}_{g,1} \circ \widehat{E}_1) \circ \Ccal_{q_0} = (\Phi \star p_T)_1 \circ E_1$,
+so data processing for $\Dcal_g$ and $\Ccal_{q_0}$ directly yields~\eqref{eq:gsl_sandwich}.
+Subtracting each term of~\eqref{eq:gsl_sandwich} from $\Delta\SAraki_{\mathrm{QFT}}(\Phi)$ and
+expanding $\Delta\SAraki_{\mathrm{QFT}}(\Phi) - \Delta\SAraki_{\mathrm{QFT}}(\Phi \star p_T) = \chi_{\mathrm{mod}}^{(0)}(p_T;\Phi) - \chi_{\mathrm{mod}}^{(1)}(p_T;\Phi_1)$
+(using $(\Phi \star p_T)|_{\Mcal_1} = \Phi_1 \star p_T$ by modular invariance of $\Mcal_1$)
+proves~\eqref{eq:gsl_deficit}.
+
+\emph{(c)} By~\eqref{eq:D_g_generator} and $\Dcal_g \circ \widehat{E}_1 = E_1 \circ \Dcal_g$, on
+every generator $\hat{x} = \Pi_{q_0} f_1(q)^* \alpha_{+p}(a) f_2(q) \Pi_{q_0}$,
+\begin{equation}
+\label{eq:diff_generator}
+\bigl(\widehat{\Phi}_g - \widehat{\Phi}_{g,1} \circ \widehat{E}_1\bigr)(\hat{x})
+= \int_{\R} \delta\Phi(\alpha_{+t}(a))\, \overline{\widehat{(f_1 g)}(t)}\,\widehat{(f_2 g)}(t)\,dt.
+\end{equation}
+For~(i), first truncate $u_n := (f_1 g)\1_{[-n,n]}$ and $v_n := (f_2 g)\1_{[-n,n]}$ ($n \in \N$), so
+$u_n \to f_1 g$ and $v_n \to f_2 g$ in $L^2(\R)$, and hence
+$h_n(t) := \overline{\widehat{u}_n(t)}\,\widehat{v}_n(t) \to h_{f_1,f_2}(t)$ in $L^1(\R)$ by
+Cauchy--Schwarz and Plancherel. By~\eqref{eq:fourier_conv}, the Fourier transform
+$\widetilde{h}_n(\omega) = \int_\R \overline{u_n(q + \omega)} v_n(q)\,dq$ has \emph{compact}
+support contained in $\Delta(S) \cap [-2n, 2n]$. If $\Spec_\alpha(\delta\Phi) \cap \Delta(S) = \emptyset$,
+then the compact set $K_n := \supp(\widetilde{h}_n)$ is disjoint from the closed set
+$\Spec_\alpha(\delta\Phi)$. By definition of $\Spec_\alpha(\delta\Phi)$ and compactness of $K_n$,
+there exist finitely many open sets $U_1, \dots, U_m \subset \R$ covering $K_n$ such that
+$\int_\R \delta\Phi(\alpha_{+t}(a)) k(t)\,dt = 0$ for every $k \in L^1(\R)$ with
+$\supp(\widetilde{k}) \subset U_r$ ($1 \le r \le m$). Choosing a smooth partition of unity
+$\varphi_1, \dots, \varphi_m \in C_c^\infty(\R)$ with $\supp(\varphi_r) \subset U_r$ and
+$\sum_{r=1}^m \varphi_r = 1$ on $K_n$ decomposes $h_n = \sum_{r=1}^m h_{n,r}$ in $L^1(\R)$ via
+$\widetilde{h}_{n,r} := \varphi_r \widetilde{h}_n$ (since $\varphi_r \in \mathcal{S}(\R)$ has
+$L^1$ inverse Fourier transform), so $\int_\R \delta\Phi(\alpha_{+t}(a)) h_n(t)\,dt = \sum_{r=1}^m \int_\R \delta\Phi(\alpha_{+t}(a)) h_{n,r}(t)\,dt = 0$
+for every $n$. Passing to the limit
+$n \to \infty$ (since $t \mapsto \delta\Phi(\alpha_{+t}(a))$ is bounded) vanishes~\eqref{eq:diff_generator},
+and ultraweak density yields $\widehat{\Phi}_g = \widehat{\Phi}_{g,1}\circ\widehat{E}_1$, hence
+$\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g) = 0$. Taking $\Mcal_0 = M_d(\C)$,
+$\Mcal_1 = \mathrm{diag}(M_d(\C))$, $H = \mathrm{diag}(0, 2\Lambda, \dots, 2(d-1)\Lambda)$, and
+pure state $|\eta\rangle = d^{-1/2}\sum_{k=1}^d |k\rangle$ gives $\Delta S_{\mathrm{GSL}}^{(q_0)} = 0$
+simultaneously with $\Delta\SAraki_{\mathrm{QFT}}(\Phi) = \log d$.
+
+For~(ii), if $g(q) \neq 0$ a.e.\ on $[q_0,\infty)$ and $\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_g) = 0$,
+faithfulness of Araki relative entropy implies~\eqref{eq:diff_generator} vanishes for all
+$a \in \Mcal_0$ and $f_1, f_2 \in L^\infty([q_0,\infty))$. Since $\{fg : f \in L^\infty([q_0,\infty))\}$
+is dense in $L^2([q_0,\infty))$ (via $f_n = (u/g)\1_{|u/g|\le n}$ and dominated convergence) and
+$F_a(t) := \delta\Phi(\alpha_{+t}(a))$ is bounded and continuous, the pairing vanishes for all
+$u, v \in L^2([q_0,\infty))$. Choosing $u_\varepsilon(q) = v_\varepsilon(q) := \sqrt{2\varepsilon}\, e^{-\varepsilon(q-q_0)}\1_{[q_0,\infty)}(q)$
+gives $|\widehat{u}_\varepsilon(t)|^2 = \frac{1}{\pi}\frac{\varepsilon}{\varepsilon^2 + t^2}$ (the
+Poisson kernel), so $0 = \int_\R F_a(t) \frac{1}{\pi}\frac{\varepsilon}{\varepsilon^2+t^2}\,dt \to F_a(0) = \delta\Phi(a)$
+as $\varepsilon \to 0^+$ for all $a \in \Mcal_0$, proving $\Phi = \Phi_1 \circ E_1$.
+\end{proof}
+
+\section{Theorem 2: Continuous-\texorpdfstring{$\R$}{R} Fiber Decomposition, De Sitter Layer-Cake Divergence, and the Universal Gumbel Constant \texorpdfstring{$1 - \log 2$}{1 - log 2}}
+\label{sec:thm2}
+
+Let $\Mcal = \bigoplus_\alpha M_{d_\alpha}(\C) \subset M_d(\C)$ be a finite-dimensional von Neumann
+algebra with faithful state $\psi(a) = \Tr(\rho_\psi a)$, where $\rho_\psi = Z^{-1} e^{-\beta H} \in \Mcal$
+(so $H \in \Mcal$ is block-diagonal across the direct sum) has eigenvalues
+$r_1 \ge r_2 \ge \dots \ge r_d > 0$ ($\sum_{k=1}^d r_k = 1$, $r_{d+1} := 0$) in an orthonormal
+eigenbasis $\{|1\rangle, \dots, |d\rangle\}$ of $H = \sum_{k=1}^d E_k |k\rangle\langle k|$
+($E_1 \le \dots \le E_d$, $r_k = Z^{-1} e^{-\beta E_k}$). Note that although we work in the
+faithful defining representation on $\C^d \otimes L^2(\R_q)$ rather than the GNS standard form,
+both the crossed product $\Mcal \rtimes_\alpha \R$ and the dual weight $\widetilde{\psi}$ (hence
+$\tau_{q_0}$ and $\SII^{(q_0)}$) are canonically independent of the choice of faithful normal
+representation~\cite{Takesaki1973,Haagerup1978}. For $\lambda > 0$, let
+$P(\lambda) := \1_{[\lambda,\infty)}(\rho_\psi)$ and $P_k := \sum_{j=1}^k |j\rangle\langle j|$.
+For any density matrix $\rho \in M_d(\C)$ with spectral decomposition
+$\rho = \sum_{j=1}^d p_j |\psi_j\rangle\langle\psi_j|$, let
+$\Ecal_\rho(X) := \sum_{j=1}^d |\psi_j\rangle\langle\psi_j| X |\psi_j\rangle\langle\psi_j|$ denote
+the pinching channel in an eigenbasis of $\rho$.
+
+\begin{theorem}[Staircase Isomorphism, De Sitter Layer-Cake Divergence, and Universal Gumbel Constant $1 - \log 2$]
+\label{thm:layer_cake}
+\leavevmode
+Let $(\Mcal, \psi)$ be finite-dimensional with $H \in \Mcal$ as above, coupled to the continuous
+half-line clock $L^2([q_0,\infty))$ ($\beta > 0$, $q_0 \in \R$).
+\begin{enumerate}
+\item[(a)] \textbf{Exact direct-integral staircase isomorphism.} The unitary operator
+$U : \C^d \otimes L^2(\R_q) \to \int_{\R}^\oplus \C^d\,dy$ defined by
+$(U\Psi)_i(y) := \Psi_i(y - E_i)$ ($i=1,\dots,d$) implements a $*$-isomorphism
+\begin{equation}
+\label{eq:fiber_iso}
+U \widehat{\Mcal}_{q_0} U^*
+= \int_{q_0 + E_1}^{\infty \,\oplus} P_{q_0}(y) \Mcal P_{q_0}(y)\,dy,
+\qquad
+P_{q_0}(y) := \sum_{i :\, y \ge q_0 + E_i} |i\rangle\langle i|,
+\end{equation}
+with fiber trace density $w(y) := \beta e^{\beta q_0} Z^{-1} e^{-\beta y}$, trace formula
+\[
+\tau_{q_0}(\hat{X}) = \int_{q_0+E_1}^\infty w(y)\Tr\bigl(P_{q_0}(y)\hat{X}(y)P_{q_0}(y)\bigr)\,dy,
+\]
+and exact Radon--Nikodym fiber density operator
+\begin{equation}
+\label{eq:fiber_density}
+\widehat{\rho}_{\Phi,g}(y) = w(y)^{-1}\, D_g(y)\, \rho_\Phi\, D_g(y)^*,
+\qquad
+D_g(y) := \mathrm{diag}\!\bigl(g(y - E_1), \dots, g(y - E_d)\bigr).
+\end{equation}
+
+\item[(b)] \textbf{Closed-form de Sitter layer-cake divergence.} For the empty de Sitter clock
+$g_1(q) = \sqrt{\beta} e^{-\beta(q-q_0)/2}\1_{[q_0,\infty)}(q)$, the fiber operator
+$\widehat{\rho}_{\Phi,g_1}(y)$ is constant on each spectral interval $[q_0+E_k, q_0+E_{k+1})$
+($E_{d+1} := +\infty$), equaling $P_k A P_k$ with $A := \rho_\psi^{-1/2}\rho_\Phi\rho_\psi^{-1/2}$.
+Thus $\DdS(\rho_\Phi \| \rho_\psi) := -\SII^{(q_0)}(\widehat{\Phi}_{g_1})$ equals
+\begin{equation}
+\label{eq:layer_cake_formula}
+\begin{aligned}
+\DdS(\rho_\Phi \| \rho_\psi)
+&= \sum_{k=1}^{d} (r_k - r_{k+1})\, \Tr\!\bigl(P_k A P_k \log(P_k A P_k)\bigr) \\
+&= \int_0^\infty \Tr\!\Bigl(P(\lambda) A P(\lambda) \log\bigl(P(\lambda) A P(\lambda)\bigr)\Bigr)\,d\lambda.
+\end{aligned}
+\end{equation}
+The divergence $\DdS$ is non-negative, faithful ($\DdS(\rho\|\sigma) = 0 \iff \rho = \sigma$),
+independent of eigenbasis choice inside degenerate eigenspaces of $\sigma$, invariant under joint
+unitary conjugation, satisfies $D(\rho \star p_{T,1} \| \sigma) \le \DdS(\rho\|\sigma) \le D(\rho\|\sigma)$
+(with equality when $[\rho,\sigma]=0$), and is \emph{exactly ancilla-invariant}:
+\begin{equation}
+\label{eq:ancilla_inv}
+\DdS(\rho \otimes \tau \,\|\, \sigma \otimes \tau) = \DdS(\rho \,\|\, \sigma)
+\end{equation}
+for every faithful state $\tau$ on any auxiliary matrix algebra $M_m(\C)$.
+
+\item[(c)] \textbf{The universal de Sitter Gumbel constant $1 - \log 2$ (all pure and mixed states).}
+For every dimension $d \ge 1$, every faithful $\sigma > 0$, and every state $\rho$ on $M_d(\C)$,
+the layer-cake operator satisfies the exact first-moment identity
+\begin{equation}
+\label{eq:first_moment}
+\int_0^\infty \lambda\,\Tr\!\bigl(P(\lambda) A P(\lambda)\bigr)\,d\lambda = \frac{1}{2}\Tr(\rho\sigma).
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item[(i)] \emph{(Pure-state Gumbel fidelity floor.)} For every pure state $\rho = |\psi\rangle\langle\psi|$
+and faithful $\sigma > 0$,
+\begin{equation}
+\label{eq:gumbel_pure}
+\DdS(|\psi\rangle\langle\psi| \,\|\, \sigma) \;\ge\; -2\log F(|\psi\rangle\langle\psi|, \sigma) - (1 - \log 2).
+\end{equation}
+\item[(ii)] \emph{(General mixed-state $\rho$-eigenbasis pinching floor.)} For every state $\rho$
+(pure or mixed), every orthonormal eigenbasis of $\rho$ (including any choice within degenerate
+eigenspaces) with associated pinching $\Ecal_\rho$, and every faithful $\sigma > 0$ on $M_d(\C)$,
+\begin{equation}
+\label{eq:gumbel_mixed}
+\DdS(\rho \,\|\, \sigma) \;\ge\; D\bigl(\Ecal_\rho(\rho) \,\|\, \Ecal_\rho(\sigma)\bigr) - (1 - \log 2)
+= \DdS\bigl(\Ecal_\rho(\rho) \,\|\, \Ecal_\rho(\sigma)\bigr) - (1 - \log 2).
+\end{equation}
+\item[(iii)] \emph{(Exact sharpness and Gumbel deconvolution extremizer.)} The constant $1 - \log 2 \approx 0.30685281944$
+is exact and dimension-independent:
+\begin{equation}
+\label{eq:gumbel_sharp}
+\sup_{d \ge 2}\;\sup_{\substack{\rho,\;\sigma > 0,\;\Ecal_\rho \text{ on } M_d(\C)}}
+\Bigl(\DdS\bigl(\Ecal_\rho(\rho)\,\|\,\Ecal_\rho(\sigma)\bigr) - \DdS(\rho\,\|\,\sigma)\Bigr)
+= 1 - \log 2,
+\end{equation}
+where the inner supremum ranges over all states $\rho$, faithful $\sigma > 0$, and eigenbasis
+pinchings $\Ecal_\rho$ of $\rho$. It is approached arbitrarily closely by the uniform rank-$1$
+state $\rho_d = d^{-1} J_d$ (fixing the DFT eigenbasis pinching $\Ecal_{\mathrm{DFT}}$) and thermal spectra
+$r_k^{(d)} = u_k^{(d)} / \sum_{j=1}^d u_j^{(d)}$ sampled at the quantiles $u_k^{(d)}$ of
+$\GammaDist(2, 1)$ truncated to $[a, b] \subset (0, \infty)$ as $d \to \infty$ followed by
+$a \to 0^+, b \to \infty$, corresponding to the unique Laplace-deconvolution energy density
+$f_X(x) = 4 e^{-2x - 2 e^{-x}}$ satisfying $X + \Exp(1) \sim q_2(x) = 2 e^{-x - 2 e^{-x}}$
+(shifted Gumbel).
+\end{enumerate}
+
+\item[(d)] \textbf{Pure-state convolution identity and two-level Boltzmann thermal-threshold asymmetry.}
+For every pure state $\rho_\Phi = |\psi\rangle\langle\psi|$ (energy law $p_H = \sum_i |\psi_i|^2 \delta_{E_i}$)
+and every clock $g \in L^2([q_0,\infty))$ with finite $\DKL(p_C \| \Exp_{q_0}(\beta))$ and finite
+differential entropy $h(p_C)$,
+\begin{equation}
+\label{eq:pure_conv}
+\Delta_{\mathrm{CLPW}}(|\psi\rangle\langle\psi|, g) = h(p_H * p_C) - h(p_C) \;\ge\; 0.
+\end{equation}
+For the modular-pinching inclusion $\Mcal_1 = \mathrm{diag}(M_2(\C)) \subset M_2(\C)$ with
+$H = \mathrm{diag}(0, \Omega)$ ($\Omega > 0$, $u := e^{-\beta\Omega} \in (0,1)$) and
+$|\psi\rangle = \sqrt{1-p}\,|0\rangle + \sqrt{p}\,|1\rangle$ ($p \in (0,1)$),
+\begin{equation}
+\label{eq:two_level_gsl}
+\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_{g_1})
+= \bigl((1-p) u + p\bigr)\, H_2\!\left(\frac{p}{(1-p) u + p}\right),
+\end{equation}
+with Boltzmann thermal-threshold asymmetry (converging slowly at logarithmic rate $O(1/\log(1/p))$
+and $O(1/\log(1/(1-p)))$, respectively)
+\begin{equation}
+\label{eq:thermal_asym}
+\lim_{p \to 0^+} \frac{\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_{g_1})}{\Delta\SAraki_{\mathrm{QFT}}(\Phi)} = 1,
+\qquad
+\lim_{p \to 1^-} \frac{\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_{g_1})}{\Delta\SAraki_{\mathrm{QFT}}(\Phi)} = e^{-\beta\Omega} < 1,
+\end{equation}
+and asymptotic high-gap scaling at $p = 1/2$ ($\beta\Omega \to \infty$):
+$\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_{g_1}) = \frac{1}{2} e^{-\beta\Omega}(\beta\Omega + 1) + O(e^{-2\beta\Omega})$,
+exceeding the time-smeared lower bound $\Delta\SAraki_{\mathrm{QFT}}(\Phi \star p_{T,1}) = \frac{1}{2} e^{-\beta\Omega} + O(e^{-2\beta\Omega})$
+by the factor $\beta\Omega + 1 + O(\beta\Omega\, e^{-\beta\Omega})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} For each matrix unit $|i\rangle\langle j| \in \Mcal$,
+$(U \alpha_{+p}(|i\rangle\langle j|) U^* \Phi)_k(y) = \delta_{ki} (U^*\Phi)_j((y-E_i)+(E_i-E_j)) = \delta_{ki}\Phi_j(y)$,
+so $U \alpha_{+p}(a) U^* = a \otimes \1_{L^2(\R_y)}$ for all $a \in \Mcal$. Meanwhile
+$(U (\1\otimes f(q)) U^* \Phi)_i(y) = f(y - E_i)\Phi_i(y)$. To establish $U\Ncal U^* = \int_\R^\oplus \Mcal\,dy$,
+let $Q_\lambda \in \Mcal$ ($\lambda \in \Spec(H)$) be the spectral projections of $H \in \Mcal$
+($\sum_\lambda Q_\lambda = \1$). For any $h \in L^\infty(\R)$, setting $f_\lambda(q) := h(q + \lambda)$
+gives $U(\1 \otimes f_\lambda(q))U^* (Q_\lambda \otimes \1) = Q_\lambda \otimes h(y) \in U\Ncal U^*$;
+summing over $\lambda \in \Spec(H)$ yields $\1 \otimes h(y) \in U\Ncal U^*$. Because $U\Ncal U^*$
+contains both $\Mcal \otimes \1$ and $\1 \otimes L^\infty(\R_y)$ and is contained in their generated
+von Neumann algebra, $U\Ncal U^* = \Mcal \otimes L^\infty(\R_y) = \int_\R^\oplus \Mcal\,dy$.
+Compressing both sides by the projection $U\Pi_{q_0}U^* = \int_\R^\oplus P_{q_0}(y)\,dy$ immediately
+yields~\eqref{eq:fiber_iso}.
+
+Evaluating $\tau_{q_0}$ on $\hat{X} = \Pi_{q_0}\alpha_{+p}(|i\rangle\langle i|)f(q)\Pi_{q_0}$ via
+$y = q + E_i$ cancels $e^{+\beta E_i} e^{-\beta E_i} = 1$, giving
+$\tau_{q_0}(\hat{X}) = \int_{q_0+E_1}^\infty w(y)\Tr(P_{q_0}(y)\hat{X}(y)P_{q_0}(y))\,dy$, while
+off-diagonal matrix units vanish on both sides by traciality. For any $\xi \in \C^d$,
+$\langle \xi \otimes g, \hat{X}(\xi\otimes g)\rangle = \int_{q_0+E_1}^\infty \Tr(D_g(y)|\xi\rangle\langle\xi|D_g(y)^*\hat{X}(y))\,dy$,
+yielding~\eqref{eq:fiber_density} by linearity.
+
+\emph{(b)} For $g_1(q) = \sqrt{\beta} e^{-\beta(q-q_0)/2}\1_{[q_0,\infty)}(q)$, on
+$y \ge q_0 + \max(E_i, E_j)$ we have
+$w(y)^{-1} g_1(y-E_i)\overline{g_1(y-E_j)} = Z e^{\beta(E_i+E_j)/2} = r_i^{-1/2} r_j^{-1/2}$,
+independent of $y$. Thus $\widehat{\rho}_{\Phi,g_1}(y) = P_k A P_k$ on $[q_0+E_k, q_0+E_{k+1})$,
+and $\int_{q_0+E_k}^{q_0+E_{k+1}} w(y)\,dy = r_k - r_{k+1}$, proving~\eqref{eq:layer_cake_formula}.
+The telescoping identity $\int_0^\infty \Tr(P(\lambda) A P(\lambda))\,d\lambda = \Tr(\rho_\psi A) = 1$
+(discrete integer Abel-summation core checked in Lean~4, \texttt{staircase\_telescoping\_sum}) and
+$\int_0^\infty \Tr(P(\lambda))\,d\lambda = 1$ yield
+$\DdS(\rho_\Phi\|\rho_\psi) = \int_0^\infty \Tr(P(\lambda)AP(\lambda)\log(P(\lambda)AP(\lambda)) - P(\lambda)AP(\lambda) + P(\lambda))\,d\lambda \ge 0$,
+with equality iff $P(\lambda)AP(\lambda) = P(\lambda)$ for a.e.\ $\lambda \in (0, r_1]$, which at
+$\lambda \in (0, r_d)$ forces $A = \1$, i.e.\ $\rho_\Phi = \rho_\psi$. Degeneracy and unitary
+invariance follow directly from the spectral-integral form of~\eqref{eq:layer_cake_formula}.
+For~\eqref{eq:ancilla_inv}, writing $\tau = \sum_{b=1}^m q_b |b\rangle\langle b|$ gives
+$P_{\sigma\otimes\tau}(\lambda) = \sum_{b=1}^m P_\sigma(\lambda/q_b) \otimes |b\rangle\langle b|$
+and $(\sigma\otimes\tau)^{-1/2}(\rho\otimes\tau)(\sigma\otimes\tau)^{-1/2} = A \otimes \1_m$;
+changing variables $\mu = \lambda / q_b$ in each orthogonal block yields
+$\DdS(\rho\otimes\tau\|\sigma\otimes\tau) = (\sum_b q_b)\DdS(\rho\|\sigma) = \DdS(\rho\|\sigma)$.
+The ordering $D(\rho\star p_{T,1}\|\sigma) \le \DdS(\rho\|\sigma) \le D(\rho\|\sigma)$ follows from
+Theorem~\ref{thm:nested_gsl}(a) with $\DKL(|g_1|^2\|\Exp_{q_0}(\beta)) = 0$.
+
+\emph{(c)} Because $\int_0^\infty \lambda P(\lambda)\,d\lambda = \frac{1}{2}\sigma^2$, we obtain
+\[
+\int_0^\infty \lambda\,\Tr\bigl(P(\lambda) A P(\lambda)\bigr)\,d\lambda
+= \Tr\!\Bigl(\Bigl(\int_0^\infty \lambda P(\lambda)\,d\lambda\Bigr) A\Bigr)
+= \frac{1}{2}\Tr(\sigma^2 \sigma^{-1/2}\rho\sigma^{-1/2})
+= \frac{1}{2}\Tr(\rho\sigma),
+\]
+proving~\eqref{eq:first_moment}. For~(i), let $\rho = |\psi\rangle\langle\psi|$ and
+$\mu := \langle\psi|\sigma|\psi\rangle = F(\rho, \sigma)^2 > 0$. Then $P(\lambda) A P(\lambda)$
+has rank at most $1$ with sole nonzero eigenvalue $S(\lambda) := \Tr(P(\lambda) A P(\lambda)) \ge 0$,
+which is a probability density on $(0,\infty)$ ($\int_0^\infty S(\lambda)\,d\lambda = 1$) with first
+moment $\int_0^\infty \lambda S(\lambda)\,d\lambda = \mu / 2$ by~\eqref{eq:first_moment}.
+Applying Gibbs's inequality $\DKL(S \| q) \ge 0$ against the exponential density
+$q(\lambda) := (2/\mu) e^{-2\lambda/\mu}$ on $(0,\infty)$ yields
+\begin{align*}
+\DdS(|\psi\rangle\langle\psi|\|\sigma)
+&= \int_0^\infty S(\lambda)\log S(\lambda)\,d\lambda
+\;\ge\; \int_0^\infty S(\lambda)\log\!\left(\frac{2}{\mu} e^{-2\lambda/\mu}\right)d\lambda \\
+&= \log\frac{2}{\mu} - \frac{2}{\mu}\cdot\frac{\mu}{2}
+= -\log\mu - (1 - \log 2),
+\end{align*}
+proving~\eqref{eq:gumbel_pure}.
+
+For~(ii), let $\rho = \sum_{j : p_j > 0} p_j |\psi_j\rangle\langle\psi_j|$ be the spectral
+decomposition of $\rho$ in any chosen orthonormal eigenbasis (restricting sums to the support
+$p_j > 0$, avoiding $0\cdot\infty$) and write $\widehat{\Phi}_{j,g_1}$ for the dressed state of
+$|\psi_j\rangle\langle\psi_j|$. By Donald's / Holevo's barycenter
+identity~\cite[Thm.~5.14]{OhyaPetz1993} on $\widehat{\Mcal}_{q_0}$ and Uhlmann--Petz data
+processing for $\Dcal_{g_1} : \widehat{\Mcal}_{q_0} \to M_d(\C)$,
+\begin{align*}
+\sum_{j : p_j > 0} p_j \DdS(|\psi_j\rangle\langle\psi_j|\|\sigma) - \DdS(\rho\|\sigma)
+&= \sum_{j : p_j > 0} p_j \SAraki_{\widehat{\Mcal}_{q_0}}(\widehat{\Phi}_{j,g_1} \| \widehat{\Phi}_{g_1}) \\
+&\le \sum_{j : p_j > 0} p_j D(|\psi_j\rangle\langle\psi_j| \| \rho)
+= S(\rho).
+\end{align*}
+Combining this with~\eqref{eq:gumbel_pure} for each $p_j > 0$ (with $\mu_j := \langle\psi_j|\sigma|\psi_j\rangle > 0$)
+and $S(\rho) = -\sum_{p_j > 0} p_j \log p_j$ yields
+\begin{align*}
+\DdS(\rho\|\sigma)
+&\ge \sum_{j : p_j > 0} p_j (-\log\mu_j) + \sum_{j : p_j > 0} p_j \log p_j - (1 - \log 2) \\
+&= \sum_{j : p_j > 0} p_j \log\frac{p_j}{\mu_j} - (1 - \log 2)
+= D\bigl(\Ecal_\rho(\rho)\,\|\,\Ecal_\rho(\sigma)\bigr) - (1 - \log 2).
+\end{align*}
+Since $[\Ecal_\rho(\rho), \Ecal_\rho(\sigma)] = 0$, $D(\Ecal_\rho(\rho)\|\Ecal_\rho(\sigma)) = \DdS(\Ecal_\rho(\rho)\|\Ecal_\rho(\sigma))$,
+proving~\eqref{eq:gumbel_mixed} for every eigenbasis choice of $\rho$.
+
+For~(iii), the upper bound $\le 1 - \log 2$ in~\eqref{eq:gumbel_sharp} is immediate
+from~\eqref{eq:gumbel_mixed}. To construct the matching lower bound, observe first how the
+extremizer arises: equality in Gibbs's inequality in~(i) requires $S(\lambda) = (2/\mu) e^{-2\lambda/\mu}$.
+For a pure state with energy law $p_H$ and shifted variable $X := -\log(r_K/\mu)$
+($\mathbb{E}[e^{-X}] = 1$), substituting $\lambda = \mu e^{-x}$ converts
+$S(\lambda) = \mathbb{E}[(e^X/\mu)\1_{e^{-X} \ge \lambda/\mu}]$ into the convolution law of
+$Y = X + E$ ($E \sim \Exp(1)$), where $S(\lambda)\,d\lambda = q_2(x)\,dx$ with
+$q_2(x) = 2 e^{-x - 2e^{-x}}$ has characteristic function
+$\mathbb{E}[e^{itY}] = 2^{it}\Gamma(1-it)$. Dividing by $\mathbb{E}[e^{itE}] = (1-it)^{-1}$ gives
+$\mathbb{E}[e^{itX}] = 2^{it}\Gamma(2-it)$, uniquely inverted by
+$f_X(x) = 4 e^{-2x - 2e^{-x}}$, i.e.\ $U := 2 e^{-X} \sim \GammaDist(2,1)$ with density $u e^{-u}$
+on $(0,\infty)$.
+
+To prove~\eqref{eq:gumbel_sharp} completely rigorously without uncontrolled tail or origin
+singularities, fix $0 < a < b < \infty$ and let $f_{a,b}(u) := Z_{a,b}^{-1} u e^{-u} \1_{[a,b]}(u)$
+($Z_{a,b} := \int_a^b u e^{-u}\,du$) be $\GammaDist(2,1)$ conditioned on $[a,b]$, with CDF
+$F_{a,b}$ and mean $\bar{u}_{a,b} := Z_{a,b}^{-1}\int_a^b u^2 e^{-u}\,du$. For each $d \ge 2$,
+take the strictly positive quantiles $u_k^{(d)} := F_{a,b}^{-1}((k - \frac{1}{2})/d) \in [a, b]$
+($k = 1, \dots, d$), set $\bar{u}_d := d^{-1}\sum_{j=1}^d u_j^{(d)} \in [a, b]$,
+$r_k^{(d)} := u_k^{(d)} / (d\,\bar{u}_d)$, $\sigma_d := \mathrm{diag}(r_1^{(d)}, \dots, r_d^{(d)})$,
+and $\rho_d := d^{-1} J_d$. Under DFT pinching $\Ecal_{\mathrm{DFT}} = \Ecal_{\rho_d}$,
+$\Ecal_{\mathrm{DFT}}(\rho_d) = |f_0\rangle\langle f_0|$ and
+$\Ecal_{\mathrm{DFT}}(\sigma_d) = d^{-1} I_d$, so
+$\DdS(\Ecal_{\mathrm{DFT}}(\rho_d)\|\Ecal_{\mathrm{DFT}}(\sigma_d)) = \log d$.
+Meanwhile, rescaling $\lambda = s / d$ gives
+$\DdS(\rho_d\|\sigma_d) = \log d + \int_0^\infty \widetilde{S}_d(s)\log \widetilde{S}_d(s)\,ds$,
+where the rescaled density is
+\[
+\widetilde{S}_d(s)
+:= \frac{1}{d} S_d\!\left(\frac{s}{d}\right)
+= \frac{1}{d}\sum_{k :\, u_k^{(d)} \ge \bar{u}_d s} \frac{\bar{u}_d}{u_k^{(d)}}.
+\]
+Because $u_k^{(d)} \in [a, b]$ and $\bar{u}_d \in [a, b]$ for every $d \ge 2$, the family
+$\{\widetilde{S}_d\}_{d\ge 2}$ is supported inside the fixed compact interval $[0, b/a]$ and
+satisfies the uniform pointwise bound $0 \le \widetilde{S}_d(s) \le b/a$. Since
+$F_{a,b}^{-1} : [0, 1] \to [a, b]$ is continuous and strictly increasing, midpoint Riemann sums on
+$[0,1]$ give $\bar{u}_d = d^{-1}\sum_{k=1}^d F_{a,b}^{-1}((k-\frac{1}{2})/d) \to \int_0^1 F_{a,b}^{-1}(t)\,dt = \bar{u}_{a,b}$.
+For any fixed $s \in [0, \infty) \setminus \{b/\bar{u}_{a,b}\}$, set
+$t_*(s) := F_{a,b}(\min(b, \max(a, \bar{u}_{a,b} s)))$ and
+$t_d(s) := F_{a,b}(\min(b, \max(a, \bar{u}_d s))) \to t_*(s)$ (and note that for $s > b/\bar{u}_{a,b}$
+we have $\widetilde{S}_d(s) = 0$ for all sufficiently large $d$). The indices where
+$\1_{\{(k-1/2)/d \ge t_d(s)\}}$ differs from $\1_{\{(k-1/2)/d \ge t_*(s)\}}$ contribute at most
+$(b/a)(|t_d(s) - t_*(s)| + 1/d) \to 0$, while the remaining midpoint Riemann sum on $[t_*(s), 1]$
+converges via $u = F_{a,b}^{-1}(t)$ ($dt = f_{a,b}(u)\,du$) to
+\[
+\widetilde{S}_d(s) \;\longrightarrow\;
+\widetilde{S}_{a,b}(s)
+:= \bar{u}_{a,b}\int_{\max(a,\,\bar{u}_{a,b} s)}^b u^{-1} f_{a,b}(u)\,du
+= \frac{\bar{u}_{a,b}}{Z_{a,b}}\Bigl(e^{-\max(a,\,\bar{u}_{a,b} s)} - e^{-b}\Bigr)\1_{[0,\, b/\bar{u}_{a,b}]}(s).
+\]
+Since $x \mapsto x\log x$ is continuous and bounded on $[0, b/a]$, Lebesgue's bounded convergence
+theorem on $[0, b/a]$ yields
+\[
+\lim_{d\to\infty}\bigl(\log d - \DdS(\rho_d\|\sigma_d)\bigr)
+= -\int_0^{b/\bar{u}_{a,b}} \widetilde{S}_{a,b}(s)\log \widetilde{S}_{a,b}(s)\,ds.
+\]
+Now let $a \to 0^+$ and $b \to \infty$. For all $0 < a \le \frac{1}{2}$ and $b \ge 4$, we have
+$Z_{a,b} \ge Z_{1/2,4} = \frac{3}{2}e^{-1/2} - 5 e^{-4} > \frac{4}{5}$ and
+$1 < \int_{1/2}^4 u^2 e^{-u}\,du \le \int_a^b u^2 e^{-u}\,du \le 2$, whence
+$\bar{u}_{a,b} \in (1, \frac{5}{2}]$ and $\bar{u}_{a,b}/Z_{a,b} \le 2/(4/5)^2 = \frac{25}{8} < 4$.
+Since $e^{-\max(a, \bar{u}_{a,b} s)} \le e^{-\bar{u}_{a,b} s} \le e^{-s}$, it follows that
+$0 \le \widetilde{S}_{a,b}(s) \le 4 e^{-s}$ for all $s \ge 0$. Because $|x\log x| \le 4\log 4$ on
+$[0, 4]$ and $x \mapsto -x\log x$ is increasing on $[0, e^{-1}]$ (with $4 e^{-s} \le 4 e^{-3} < e^{-1}$
+for $s \ge 3$), the integrand is uniformly dominated by
+$|\widetilde{S}_{a,b}(s)\log \widetilde{S}_{a,b}(s)| \le (4\log 4)\1_{[0,3]}(s) + 4 s e^{-s}\1_{(3,\infty)}(s) \in L^1([0,\infty))$.
+Since $Z_{a,b} \to 1$, $\bar{u}_{a,b} \to 2$, and $\widetilde{S}_{a,b}(s) \to 2 e^{-2s}$ pointwise
+for every $s > 0$, dominated convergence gives
+\[
+\lim_{a\to 0^+,\; b\to\infty}\!\left(-\int_0^\infty \widetilde{S}_{a,b}(s)\log \widetilde{S}_{a,b}(s)\,ds\right)
+= -\int_0^\infty 2 e^{-2s}\log\bigl(2 e^{-2s}\bigr)\,ds
+= 1 - \log 2,
+\]
+proving~\eqref{eq:gumbel_sharp}. (For concrete double-precision numerical illustration in Section~\ref{sec:verification}, even the
+untruncated $\GammaDist(2,1)$ quantiles already give $\log d - \DdS(\rho_d\|\sigma_d) = 0.253189$
+at $d=4$, $0.305302$ at $d=64$, and $0.306825$ at $d=2048$.)
+
+\emph{(d)} For $\rho_\Phi = |\psi\rangle\langle\psi|$, $\widehat{\rho}_{\Phi,g}(y)$ has rank at most $1$
+with eigenvalue $w(y)^{-1} p_{\mathrm{tot}}(y)$ where $p_{\mathrm{tot}} = p_H * p_C$. Since
+$\DKL(p_C\|\Exp_{q_0}(\beta)) < \infty$ implies $\langle q \rangle_g < \infty$, integrating
+$-p_{\mathrm{tot}}\log(p_{\mathrm{tot}}/w)$ and cancelling $\beta(\langle H\rangle_\Phi + \langle q\rangle_g - q_0) + \log Z - \log\beta$
+yields~\eqref{eq:pure_conv}. For the two-level modular-pinching inclusion with $a = 1-p$, $b = p$,
+and $u = e^{-\beta\Omega}$, direct integration gives
+$h(p_H * |g_1|^2) - h(|g_1|^2) = -a(1-u)\log a - (au+b)\log(au+b) + au\log u$, and subtracting from
+$\Delta\SAraki_{\mathrm{QFT}}(\Phi) = H_2(p)$ yields~\eqref{eq:two_level_gsl}, from which~\eqref{eq:thermal_asym}
+and the $p=1/2$ asymptotics follow directly (using $\widehat{p}_{T,1}(\omega) = e^{-\beta|\omega|/2} = \sqrt{u}$).
+\end{proof}
+
+\begin{remark}[Relation to Frenkel--Jen\v{c}ov\'a--Hirche--Tomamichel integral representations]
+Recent integral representations of Umegaki relative entropy~\cite{Frenkel2023,Jencova2023,HircheTomamichel2023}
+write $D(\rho\|\sigma) = \int_1^\infty (\gamma^{-1} E_\gamma(\rho\|\sigma) + \gamma^{-2} E_\gamma(\sigma\|\rho))\,d\gamma$
+in terms of the hockey-stick divergence $E_\gamma(\rho\|\sigma) = \Tr((\rho - \gamma\sigma)_+)$,
+slicing the \emph{difference} $\rho - \gamma\sigma$ by projections depending on both states.
+By contrast, the de Sitter layer-cake formula~\eqref{eq:layer_cake_formula} slices \emph{only}
+$\sigma$ via $P(\lambda) = \1_{[\lambda,\infty)}(\sigma)$. As Theorem~\ref{thm:petz_obstruction}
+shows next, this reference-only slicing breaks general data processing, yet Theorem~\ref{thm:layer_cake}(c)
+reveals that on any $\rho$-eigenbasis pinching the deficit cannot exceed the sharp universal
+Gumbel constant $1 - \log 2$.
+\end{remark}
+
+\section{Theorem 3: Crossed-Product Petz Kernel, Curvature Phase Transition, and Non-Monotonicity Witnesses}
+\label{sec:thm3}
+
+For any clock $g \in L^2(\R)$ with energy density $p_C = |g|^2$, define on $M_d(\C)$ the
+clock-subtracted Type $\mathrm{II}$ divergence
+$D_g(\rho\|\sigma) := \SAraki_{\widehat{\Mcal}}(\widehat{\Phi}_g \| \widehat{\psi}_g)$
+(where $\widehat{\Mcal} = \widehat{\Mcal}_{q_0}$ for half-bounded $g \in L^2([q_0,\infty))$ and
+$\widehat{\Mcal} = \Ncal = M_d(\C) \rtimes_\alpha \R$ for two-sided $g \in L^2(\R)$; by
+Theorem~\ref{thm:nested_gsl}(a), $D_g(\rho\|\sigma) = D(\rho\|\sigma) - \Delta_{\mathrm{CLPW}}(\rho, g)$
+whenever $\DKL(p_C\|\Exp_{q_0}(\beta)) < \infty$, and $D_{g_1} = \DdS$).
+Define the symmetric, positively $1$-homogeneous jointly concave kernel
+\begin{equation}
+\label{eq:phi_kernel}
+\phi(a, b) := \begin{cases}
+\dfrac{a b (\log a - \log b)}{a - b} & (a, b > 0,\; a \neq b), \\[6pt]
+a & (a = b > 0), \\
+0 & (a = 0 \text{ or } b = 0),
+\end{cases}
+\qquad
+\phi(a, b) = \int_0^1 \!\left(\frac{1-u}{a} + \frac{u}{b}\right)^{-1}\!du.
+\end{equation}
+
+\begin{theorem}[Extended-Valued Crossed-Product Petz Kernel, Sharp Curvature Threshold, and Non-Monotonicity Witnesses]
+\label{thm:petz_obstruction}
+\leavevmode
+Let $\Mcal = M_d(\C)$ with faithful state $\sigma = \sum_{k=1}^d r_k |k\rangle\langle k|$
+($r_k = Z^{-1} e^{-\beta E_k} > 0$) and let $g \in L^2(\R)$ have energy density $p_C = |g|^2$.
+\begin{enumerate}
+\item[(a)] \textbf{Exact second-order quadratic form and extended-valued Petz kernel.} For every
+traceless Hermitian $X = X^* \in M_d(\C)$,
+\begin{equation}
+\label{eq:hessian_metric}
+g_\sigma^{(g)}(X, X)
+:= \left.\frac{d^2}{d\varepsilon^2}\right|_{\varepsilon=0} D_g(\sigma + \varepsilon X \| \sigma)
+= \sum_{i,j=1}^{d} \frac{|X_{ij}|^2}{r_j\, f_g(r_i / r_j)},
+\end{equation}
+where the extended-valued Petz kernel $f_g : (0,\infty) \to (0,\infty]$ is given by
+\begin{equation}
+\label{eq:fg_integral}
+\frac{1}{f_g(t)} = \int_{\R} \phi\!\Bigl(p_C(y),\; t^{-1} p_C\bigl(y - \tfrac{1}{\beta}\log t\bigr)\Bigr)\,dy
+\in [0, \infty),
+\end{equation}
+with the convention $1/f_g(t) = 0 \iff f_g(t) = +\infty$ (so $g_\sigma^{(g)}$ is a positive
+semidefinite quadratic form, degenerate on off-diagonal pairs $(i,j)$ whenever $\supp(p_C)$ and
+$\supp(p_C) + \beta^{-1}\log(r_i/r_j)$ are disjoint, matching the bandwidth blindness of
+Theorem~\ref{thm:nested_gsl}(c)). Moreover, $f_g(1) = 1$, $t f_g(1/t) = f_g(t)$, and
+$f_g(t) > f_{\mathrm{BKM}}(t) = (t-1)/\log t$ strictly (in $(0,\infty]$) for every $t \neq 1$.
+
+\item[(b)] \textbf{Exact exponential-clock and empty de Sitter max-metrics.} For
+$p_\gamma(q) = \gamma e^{-\gamma(q-q_0)}\1_{[q_0,\infty)}(q)$ ($\gamma > 0$, $\alpha := \gamma/\beta$),
+\begin{equation}
+\label{eq:fg_exp}
+\begin{aligned}
+f_{p_\gamma}(t) &= \begin{cases}
+\dfrac{t - t^\alpha}{(1 - \alpha)\log t} & (t > 1,\; \alpha \neq 1), \\[6pt]
+\max(t, 1) & (\alpha = 1,\text{ empty de Sitter clock } g_1),
+\end{cases} \\
+f_{p_\gamma}(t) &= t f_{p_\gamma}(1/t) \qquad (0 < t < 1).
+\end{aligned}
+\end{equation}
+By Petz's classification of monotone metrics~\cite{Petz1996}, any operator-monotone symmetric
+kernel satisfies $f(t) \le f_{\mathrm{SLD}}(t) = (t+1)/2$. The empty de Sitter kernel
+$f_{g_1}(t) = \max(t, 1)$ strictly exceeds $(t+1)/2$ for every $t \neq 1$, placing
+$g_\sigma^{\mathrm{dS}}(X,X) = \sum_{i,j} |X_{ij}|^2 / \max(r_i, r_j)$ strictly below even the
+smallest monotone quantum Fisher metric (Bures/SLD) by up to a factor of $2$.
+
+\item[(c)] \textbf{Exact $2\times 2$ Hadamard pinching identity and three universal Petz obstructions.}
+For $\sigma = \mathrm{diag}(r_1, r_2)$ ($r_1 + r_2 = 1$, $t = r_1/r_2 > 1$), $\sigma_x$, and
+Hadamard pinching $\Ecal_H(M) := P_+ M P_+ + P_- M P_-$ ($P_\pm = \frac{1}{2}(I_2 \pm \sigma_x)$),
+\begin{equation}
+\label{eq:hadamard_identity}
+g_\sigma^{(g)}(\sigma_x, \sigma_x) - g_{\Ecal_H(\sigma)}^{(g)}\bigl(\Ecal_H(\sigma_x), \Ecal_H(\sigma_x)\bigr)
+= \frac{4}{f_g(t)}\!\left(\frac{t + 1}{2} - f_g(t)\right)
+\end{equation}
+(understood as $-4$ when $f_g(t) = +\infty$). Thus $g_\sigma^{(g)}$ violates $2\times 2$ pinching
+monotonicity whenever $f_g(t) > (t+1)/2$ for some $t > 1$. This holds universally in three regimes:
+\begin{enumerate}
+\item[(i)] \emph{(Boundary-jump clocks.)} Every half-bounded clock $p_C \in L^1([q_0,\infty))$ with
+$\ell_+ := \liminf_{\omega\to 0^+} \omega^{-1} \int_{q_0}^{q_0+\omega} p_C(y)\,dy > 0$ satisfies
+$f_g(1+h) \ge 1 + \frac{1+\ell_+/\beta}{2}h + o(h) > (2+h)/2$ for small $h > 0$; for $p_\gamma$,
+$f_{p_\gamma}'(1^+) - f_{p_\gamma}'(1^-) = \gamma/\beta > 0$.
+\item[(ii)] \emph{(Fisher-curvature phase transition at $I_F(p_C) = \beta^2/2$.)} The universal
+pointwise bound
+\begin{equation}
+\label{eq:phi_universal_bound}
+\phi(a, b) \;\le\; \frac{a + b}{2} - \frac{1}{3}\frac{(a - b)^2}{a + b} \qquad (\forall\, a, b \ge 0)
+\end{equation}
+implies via Fatou's lemma that for every $p_C \in W^{1,1}(\R)$ (with $p_C(q_0) = 0$ if half-bounded)
+and Fisher information $I_F(p_C) := \int_{\{p_C>0\}} (p_C')^2/p_C\,dq \in (0,\infty]$,
+\begin{equation}
+\label{eq:fatou_curv}
+\liminf_{h \to 0^+} \frac{f_g(1 + h) - \frac{(1+h)+1}{2}}{h^2}
+\;\ge\; -\frac{1}{12} + \frac{I_F(p_C)}{6\beta^2}.
+\end{equation}
+Hence $I_F(p_C) > \beta^2/2$ (including $I_F = \infty$, and by Cram\'er--Rao every smooth clock
+with energy standard deviation $\sigma_E < \sqrt{2}/\beta$) guarantees $f_g(1+h) > (2+h)/2$ for
+small $h > 0$. Furthermore, for both the Gaussian family ($\sigma_E > 0$)
+and the entire $\GammaDist(\alpha,\gamma)$ family ($\alpha > 2$, $\gamma > 0$), writing
+$\kappa_{\mathrm{int}} := \sqrt{I_F(p_C)} / (2\beta)$, the exact second-order Taylor (Peano)
+expansion $f_g(1+h) = 1 + \frac{1}{2}h + \frac{1}{2} f_g''(1) h^2 + o(h^2)$ holds with
+\begin{equation}
+\label{eq:exact_curv}
+f_g''(1) = -\frac{1}{6} + \frac{I_F(p_C)}{3\beta^2} = -\frac{1}{6} + \frac{4}{3}\kappa_{\mathrm{int}}^2,
+\end{equation}
+establishing the exact critical second-order thresholds $\sigma_E^* = \sqrt{2}/\beta$ (Gaussian)
+and $\alpha^* = 4$ ($\GammaDist(\alpha,\beta)$, since $I_F = \beta^2/(\alpha-2)$).
+\item[(iii)] \emph{(Super-thermal tail blowup.)} Every half-bounded clock with
+$\int_{q_0}^\infty e^{\beta q} p_C(q)\,dq < \infty$, and every two-sided clock with
+$\int_\R e^{\pm\beta q} p_C(q)\,dq < \infty$ (all bandlimited clocks, all Gaussians of any width
+$\sigma_E \in (0,\infty)$, and all $\GammaDist(\alpha,\gamma)$ with $\gamma > \beta$), satisfies
+$\lim_{t\to\infty} f_g(t) / ((t+1)/2) = +\infty$, violating~\eqref{eq:hadamard_identity} at large $t$.
+\end{enumerate}
+
+\item[(d)] \textbf{Explicit rational pure, faithful, partial-trace, and joint-convexity counterexamples.}
+For $g_1$ on $\Mcal_1 = \{I_2, \sigma_x\}'' \subset M_2(\C)$ with $\sigma = \mathrm{diag}(r_1, r_2)$
+($r_1 > r_2 > 0$, $r_1 + r_2 = 1$, $t = r_1/r_2$) and $\rho_\varepsilon = \sigma + \varepsilon \sigma_x$
+($0 < \varepsilon \le \sqrt{r_1 r_2}$, $\gamma := \varepsilon/\sqrt{r_1 r_2}$),
+\begin{equation}
+\label{eq:exact_2x2_violation}
+\begin{aligned}
+\Delta S_{\mathrm{sep}}^{(q_0)}(\widehat{\Phi}_{g_1})
+&:= \DdS(\rho_\varepsilon\|\sigma) - \DdS\bigl(\Ecal_H(\rho_\varepsilon)\,\|\,\Ecal_H(\sigma)\bigr) \\
+&= 2 r_2 \Bigl[\log 2 - H_2\!\left(\frac{1 + \gamma}{2}\right)\Bigr]
+- \Bigl[\log 2 - H_2\!\left(\frac{1}{2} + \varepsilon\right)\Bigr].
+\end{aligned}
+\end{equation}
+As $\varepsilon \to 0^+$, $\DdS(\rho_\varepsilon\|\sigma) / \DdS(\Ecal_H(\rho_\varepsilon)\|\Ecal_H(\sigma)) \to \frac{1}{2 r_1} = \frac{t+1}{2t} \in (\frac{1}{2}, 1)$,
+in exact agreement with~\eqref{eq:hadamard_identity}. At the boundary pure witnesses
+W1 $(r_1, r_2, \varepsilon) = (4/5, 1/5, 2/5)$ and W2 $(9/10, 1/10, 3/10)$, and at the \emph{interior
+faithful} full-rank witness W3 $(4/5, 1/5, 3/10)$ ($\det(\rho_3) = 7/100 > 0$, $\gamma = 3/4 < 1$),
+\begin{align}
+\Delta S_{\mathrm{sep}}^{(q_0)}(\mathrm{W1})
+&= \frac{1}{10}\log\frac{2^4 \cdot 5^{10}}{9^9}
+= \frac{1}{10}\log\frac{156{,}250{,}000}{387{,}420{,}489} \nonumber \\
+&\in (-0.090805334945,\, -0.090805334944), \label{eq:w1_val} \\
+\Delta S_{\mathrm{sep}}^{(q_0)}(\mathrm{W2})
+&= \frac{1}{5}\log\frac{5^5}{2^{12}}
+= \frac{1}{5}\log\frac{3{,}125}{4{,}096}
+\in (-0.054115320910,\, -0.054115320909), \label{eq:w2_val} \\
+\Delta S_{\mathrm{sep}}^{(q_0)}(\mathrm{W3})
+&= \frac{1}{20}\log\frac{7^7 \cdot 5^{20}}{2^{68}}
+\in (-0.066193949301,\, -0.066193949300). \label{eq:w3_val}
+\end{align}
+Via the standard Stinespring/CNOT realization of Hadamard pinching
+$U_{\mathrm{CNOT}} = P_+ \otimes I_2 + P_- \otimes \sigma_x$ with maximally mixed ancilla
+$\frac{1}{2}I_2$, W1 lifts to the explicit $3$--$4$--$5$ Pythagorean Pauli states on
+$M_2(\C) \otimes \1_2 \subset M_2(\C) \otimes M_2(\C)$:
+\begin{equation}
+\label{eq:pythagorean_states}
+\sigma_{AB} := \frac{1}{4}\!\left(I_4 + \frac{3}{5} \sigma_z \otimes \sigma_x\right),
+\qquad
+\rho_{AB} := \frac{1}{4}\!\left(I_4 + \frac{4}{5} \sigma_x \otimes I_2 + \frac{3}{5} \sigma_z \otimes \sigma_x\right),
+\end{equation}
+realizing the identical partial-trace violation~\eqref{eq:w1_val} by~\eqref{eq:ancilla_inv}
+(and analogously W3 lifts to a faithful $4\times 4$ partial-trace witness realizing~\eqref{eq:w3_val}).
+Finally, $\DdS$ fails joint convexity: setting $\sigma_2 := \mathrm{diag}(1/5, 4/5)$ and
+$\rho_2 := \sigma_2 + \frac{2}{5}\sigma_x$,
+$\frac{1}{2}\DdS(\rho_1\|\sigma_1) + \frac{1}{2}\DdS(\rho_2\|\sigma_2) - \DdS(\frac{\rho_1+\rho_2}{2}\|\frac{\sigma_1+\sigma_2}{2}) = \frac{1}{10}\log\frac{156{,}250{,}000}{387{,}420{,}489} < 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Write $p_i(y) := p_C(y - E_i)$, $u_i(y) := r_i p_i(y) / w(y)$, and
+$D(y) := \mathrm{diag}(u_1(y),\dots,u_d(y)) = \widehat{\rho}_{\sigma,g}(y)$, with perturbation
+$B(y)_{ij} := w(y)^{-1} g(y-E_i)\overline{g(y-E_j)} X_{ij}$. Let
+$M := \max_{i,j} |X_{ij}|/\sqrt{r_i r_j}$ and take $|\varepsilon| \le \varepsilon_0 := (2 d M)^{-1}$.
+Since $|B(y)_{ij}| \le M \sqrt{u_i(y) u_j(y)}$, the Cauchy--Schwarz inequality gives
+$|\langle v, B(y) v \rangle| \le d M \langle v, D(y) v \rangle$ for all $v \in \C^d$, so
+$\frac{1}{2} D(y) \le D(y) + \varepsilon B(y) \le \frac{3}{2} D(y)$ on the support projection
+$Q(y)$ of $D(y)$ for all $|\varepsilon| \le \varepsilon_0$. On $Q(y)\C^d$, the centered relative-entropy integrand
+$G_y(s) := \Tr\bigl(D_s(y)(\log D_s(y) - \log D(y)) - s B(y)\bigr)$ (where
+$D_s(y) := D(y) + s B(y)$) is nonnegative by Klein's inequality, satisfies $G_y(0) = G_y'(0) = 0$,
+and integrates against $w(y)\,dy$ over $\R$ to
+$D_g(\sigma + s X \| \sigma) = \SAraki_{\Ncal}(\widetilde{\Phi}_{\sigma+sX,g} \| \widetilde{\Phi}_{\sigma,g})$
+(since $\int_\R w(y)\Tr(B(y))\,dy = \Tr(X) = 0$, valid for arbitrary two-sided $g \in L^2(\R)$
+without requiring separate integrability of $\Tr(D(y)\log D(y))$). Its second derivative is given
+by the Fr\'echet integral
+$G_y''(s) = \int_0^\infty \Tr(B(y)(D_s(y)+\tau)^{-1} B(y)(D_s(y)+\tau)^{-1})\,d\tau$, which is
+bounded uniformly for $|s| \le \varepsilon_0$ by
+$4 \int_0^\infty \Tr(B(y)(D(y)+\tau)^{-1} B(y)(D(y)+\tau)^{-1})\,d\tau = 4 \sum_{i,j} \frac{\log u_i - \log u_j}{u_i - u_j} |B(y)_{ij}|^2$.
+Multiplying by $w(y)$ cancels $w(y)$ identically and gives the integrable dominating bound
+$4 \sum_{i,j} \frac{|X_{ij}|^2}{r_i r_j} \phi(r_i p_i(y), r_j p_j(y)) \le 2 \sum_{i,j} |X_{ij}|^2 (\frac{p_i(y)}{r_j} + \frac{p_j(y)}{r_i}) \in L^1(\R)$.
+Dominated convergence therefore justifies differentiating twice under the integral sign at
+$\varepsilon = 0$, yielding~\eqref{eq:hessian_metric}--\eqref{eq:fg_integral}.
+Setting $t = 1$ gives $1/f_g(1) = 1$; swapping $i \leftrightarrow j$ gives $t f_g(1/t) = f_g(t)$.
+To verify strictness $f_g(t) > f_{\mathrm{BKM}}(t)$ for $t \neq 1$ ($\omega = \beta^{-1}\log t \neq 0$),
+let $E := \{y \in \R : p_C(y - \omega) > 0\}$ and $\nu(dy) := p_C(y - \omega)\,dy$ (a probability
+measure on $E$). Using $\phi(a, b) = b\,\phi(a/b, 1)$ (with $\phi(0,1) = 0$) and strict concavity
+of $u \mapsto \phi(u, 1) = u\log u / (u - 1)$ on $(0, \infty)$, Jensen's inequality gives
+\begin{align*}
+\frac{1}{f_g(t)}
+&= t^{-1}\int_E \phi\!\left(\frac{t\, p_C(y)}{p_C(y-\omega)},\, 1\right) d\nu(y) \\
+&\le t^{-1}\,\phi\!\left(t\int_E p_C(y)\,dy,\, 1\right)
+\;\le\; t^{-1}\,\phi(t, 1)
+= \frac{\log t}{t - 1} = \frac{1}{f_{\mathrm{BKM}}(t)}.
+\end{align*}
+Equality requires both $\int_E p_C(y)\,dy = 1$ (so $\supp(p_C) \subset E$ a.e.) and
+$p_C(y)/p_C(y-\omega) = 1$ $\nu$-a.e., which implies $p_C(y) = p_C(y - \omega)$ for a.e.\ $y \in \R$;
+since $\omega \neq 0$, this contradicts $0 < \int_\R p_C(y)\,dy = 1$. Hence $f_g(t) > f_{\mathrm{BKM}}(t)$
+strictly for all $t \neq 1$.
+
+\emph{(b)} For $p_\gamma$ and $t > 1$ ($\omega = \beta^{-1}\log t > 0$), on $y \ge q_0 + \omega$
+we have $t^{-1} p_\gamma(y-\omega) = t^{\alpha-1} p_\gamma(y)$, so
+$1/f_{p_\gamma}(t) = \phi(1, t^{\alpha-1})\int_{q_0+\omega}^\infty \gamma e^{-\gamma(y-q_0)}\,dy = \phi(1, t^{\alpha-1}) t^{-\alpha}$,
+yielding~\eqref{eq:fg_exp}. For $\alpha = 1$, $f_{g_1}(t) = \max(t,1) > (t+1)/2$ for all $t \neq 1$
+(discrete arithmetic core checked in Lean~4, \texttt{desitter\_max\_exceeds\_arithmetic}).
+
+\emph{(c)} Direct calculation on $\sigma = \mathrm{diag}(r_1, r_2)$ ($r_1/r_2 = t$) and $\sigma_x$
+gives $g_\sigma^{(g)}(\sigma_x,\sigma_x) = 2(t+1)/f_g(t)$ (or $0$ if $f_g(t) = +\infty$) and
+$g_{\Ecal_H(\sigma)}^{(g)}(\Ecal_H(\sigma_x),\Ecal_H(\sigma_x)) = 4$, proving~\eqref{eq:hadamard_identity}
+(cleared-denominator polynomial/sign core checked in Lean~4, \texttt{hadamard\_metric\_violation\_iff}).
+
+For~(i), using $\phi(a, b) \le (a+b)/2$ on $[q_0+\omega, \infty)$ for $t = 1 + h > 1$ gives
+$1/f_g(1+h) \le \frac{1}{2}(1 - \int_{q_0}^{q_0+\omega} p_C(y)\,dy) + \frac{1}{2(1+h)} \le 1 - \frac{1+\ell_+/\beta}{2} h + o(h)$,
+whence $f_g(1+h) \ge 1 + \frac{1+\ell_+/\beta}{2} h + o(h) > (2+h)/2$ for small $h > 0$.
+
+For~(ii), setting $a = 1$, $b = e^{2x}$ ($x \ge 0$) converts~\eqref{eq:phi_universal_bound} into
+$6 x \cosh x \le \frac{1}{2}\sinh(3x) + \frac{9}{2}\sinh x$, whose Taylor coefficient of
+$x^{2k+1}/(2k+1)!$ is $c_k = \frac{3}{2}(9^k - 8k - 1) \ge 0$ (strictly positive for $k \ge 2$;
+integer induction core checked in Lean~4, \texttt{pow9\_ge\_8k\_plus\_1}, \texttt{pow9\_gt\_8k\_plus\_1}). Substituting~\eqref{eq:phi_universal_bound}
+into~\eqref{eq:fg_integral} at $t = e^{\beta\omega} = 1 + h$ ($\omega > 0$) and applying Fatou's
+lemma to the nonnegative integrands as $\omega \to 0^+$ (using $\int_\R p_C' = 0$) yields
+\[
+\liminf_{\omega \to 0^+} \frac{\frac{1+(1+h)^{-1}}{2} - \frac{1}{f_g(1+h)}}{\omega^2}
+\;\ge\; \frac{1}{6}\bigl(\beta^2 + I_F(p_C)\bigr) \in (0, \infty],
+\]
+and since $\frac{1+(1+h)^{-1}}{2} = 1 - \frac{h}{2} + \frac{h^2}{2} + O(h^3)$ and
+$\omega = h/\beta + O(h^2)$, inverting $1/f_g(1+h)$ yields~\eqref{eq:fatou_curv} (including the
+case $I_F(p_C) = +\infty$, where the left-hand side diverges to $+\infty$).
+
+To establish the \emph{exact} second-order coefficient~\eqref{eq:exact_curv} for
+$\GammaDist(\alpha, \gamma)$ ($\alpha > 2$, $\gamma > 0$, taking $q_0 = 0$ by translation
+invariance), substitute $q = y - \omega \ge 0$ into~\eqref{eq:fg_integral} for $\omega > 0$
+($t = e^{\beta\omega}$):
+\[
+\frac{1}{f_g(e^{\beta\omega})}
+= \frac{\gamma^\alpha}{\Gamma(\alpha)} \int_0^\infty e^{-\gamma q}\,
+\phi\!\Bigl((q+\omega)^{\alpha-1} e^{-\gamma\omega},\; q^{\alpha-1} e^{-\beta\omega}\Bigr)\,dq.
+\]
+Split the integral into the boundary layer $[0, 2\omega]$ and the bulk $[2\omega, \infty)$.
+On $[0, 2\omega]$, $\phi(a, b) \le \max(a, b) \le (3\omega)^{\alpha-1}$, so the boundary-layer
+contribution is $O(\omega^\alpha) = o(\omega^2)$ since $\alpha > 2$. On $[2\omega, \infty)$, write
+$1 + u(q, \omega) := (1 + \omega/q)^{\alpha-1} e^{(\beta-\gamma)\omega}$ (so $0 < \omega/q \le 1/2$
+is uniformly bounded). On a compact range of $u$, $\phi(1+u, 1) = 1 + \frac{1}{2}u - \frac{1}{6}u^2 + O(|u|^3)$
+with $|u(q,\omega)| \le C(\omega/q + \omega)$. Factoring out $p_C(q) e^{-\beta\omega}$, the
+remainder integral on $[2\omega, \infty)$ is bounded by
+$C' \int_{2\omega}^\infty q^{\alpha-1} e^{-\gamma q}(\omega^3/q^3 + \omega^3)\,dq = O(\omega^{\min(\alpha, 3)}\log(1/\omega)) = o(\omega^2)$
+(giving $O(\omega^\alpha)$ for $2 < \alpha < 3$, $O(\omega^3\log(1/\omega))$ at $\alpha = 3$, and
+$O(\omega^3)$ for $\alpha > 3$). Similarly, the missing $[0, 2\omega]$ tail of the quadratic
+expansion is $O(\omega^\alpha) = o(\omega^2)$. Expanding $u(q,\omega)$ to $O(\omega^2)$ on
+$(0,\infty)$ using $\int_0^\infty p_C(q) q^{-1}\,dq = \gamma/(\alpha-1)$ and
+$\int_0^\infty p_C(q) q^{-2}\,dq = \gamma^2/((\alpha-1)(\alpha-2))$ yields
+$1/f_g(e^{\beta\omega}) = 1 - \frac{\beta}{2}\omega + (\frac{\beta^2}{12} - \frac{I_F(p_C)}{6})\omega^2 + o(\omega^2)$
+with $I_F(p_C) = \gamma^2/(\alpha-2)$. By symmetry $t f_g(1/t) = f_g(t)$, the same expansion holds
+as $\omega \to 0^-$, giving~\eqref{eq:exact_curv} rigorously for all $\alpha > 2$ (with the
+algebraic threshold equivalence $\alpha^* = 4$ at $\gamma = \beta$ checked in Lean~4,
+\texttt{gamma\_critical\_alpha\_eq\_4}).
+
+For the Gaussian family $p_C(q) = (\sqrt{2\pi}\sigma_E)^{-1} e^{-q^2/(2\sigma_E^2)}$ ($\sigma_E > 0$),
+substituting $q = y - \omega$ gives
+\[
+\frac{1}{f_g(e^{\beta\omega})}
+= e^{-\beta\omega}\int_{\R} p_C(q)\,\phi\bigl(e^{z(q,\omega)},\, 1\bigr)\,dq,
+\qquad
+z(q,\omega) := \log\frac{p_C(q+\omega)}{e^{-\beta\omega} p_C(q)}
+= \left(\beta - \frac{q}{\sigma_E^2}\right)\omega - \frac{\omega^2}{2\sigma_E^2}.
+\]
+Note that $\phi(e^z, 1) = \frac{z}{1 - e^{-z}} = \frac{z}{2} + g(z)$ where
+$g(z) := \frac{z}{2}\coth\frac{z}{2}$ is even, $C^\infty$ on $\R$ with
+$g(z) = 1 + \frac{1}{12}z^2 + O(z^4)$ as $z \to 0$, and satisfies
+$0 \le g(z) \le 1 + \frac{|z|}{2}$ for all $z \in \R$ (since $x\coth x = x + \frac{2x}{e^{2x}-1} \le x + 1$
+for $x \ge 0$). Consequently there exists a universal constant $C > 0$ such that
+$|\phi(e^z, 1) - (1 + \frac{1}{2}z + \frac{1}{12}z^2)| \le C |z|^3$ for every $z \in \R$.
+Because $z(q,\omega)$ is affine in $q \sim \mathcal{N}(0,\sigma_E^2)$, we have
+$\mathbb{E}[|z(q,\omega)|^3] = O(|\omega|^3)$, $\mathbb{E}[z] = \beta\omega - \frac{\omega^2}{2\sigma_E^2}$,
+and $\mathbb{E}[z^2] = (\beta^2 + \sigma_E^{-2})\omega^2 + O(|\omega|^3)$, giving
+\[
+\frac{1}{f_g(e^{\beta\omega})}
+= e^{-\beta\omega}\!\left(1 + \frac{\beta\omega}{2} + \left(\frac{\beta^2}{12} - \frac{1}{6\sigma_E^2}\right)\omega^2 + O(|\omega|^3)\right)
+= 1 - \frac{\beta\omega}{2} + \left(\frac{\beta^2}{12} - \frac{1}{6\sigma_E^2}\right)\omega^2 + O(|\omega|^3),
+\]
+and substituting $\beta\omega = \log(1+h)$ yields~\eqref{eq:exact_curv} with $I_F = 1/\sigma_E^2$
+and $\sigma_E^* = \sqrt{2}/\beta$.
+
+For~(iii), $\phi(a,b) \le \sqrt{ab}$ and $e^{-\beta y} = t^{-1} e^{-\beta(y-\omega)}$ give
+\[
+\frac{t}{f_g(t)} \;\le\; \int_{\R} \sqrt{e^{\beta y} p_C(y)} \sqrt{e^{-\beta(y-\omega)} p_C(y-\omega)}\,dy.
+\]
+Applying Cauchy--Schwarz on $[q_0+\omega, \infty)$ (half-bounded case) or splitting at $y = \omega/2$
+(two-sided case) gives $t/f_g(t) \to 0$ as $t \to \infty$, hence $f_g(t)/((t+1)/2) \to +\infty$.
+
+\emph{(d)} For $\sigma = \mathrm{diag}(r_1, r_2)$ ($r_1 > r_2$) and $\rho_\varepsilon = \sigma + \varepsilon\sigma_x$,
+$A = \begin{pmatrix} 1 & \gamma \\ \gamma & 1 \end{pmatrix}$ gives $P_1 A P_1 = [1]$ (zero
+contribution) and full-layer eigenvalues $1 \pm \gamma$ with weight $r_2$, proving~\eqref{eq:exact_2x2_violation}.
+Expanding $H_2(\frac{1+\gamma}{2}) = \log 2 - \frac{1}{2}\gamma^2 + O(\gamma^4)$ gives
+$\DdS(\rho_\varepsilon\|\sigma) = r_2 \gamma^2 + O(\varepsilon^4) = \varepsilon^2 / r_1 + O(\varepsilon^4)$,
+while $\DdS(\Ecal_H(\rho_\varepsilon)\|\Ecal_H(\sigma)) = 2\varepsilon^2 + O(\varepsilon^4)$, so
+the ratio converges to $1/(2 r_1) = (t+1)/(2t)$. Substituting W1, W2, and W3 into~\eqref{eq:exact_2x2_violation}
+gives~\eqref{eq:w1_val}--\eqref{eq:w3_val}, certified by the integer inequalities
+$2^4 \cdot 5^{10} < 9^9$, $5^5 < 2^{12}$, and $7^7 \cdot 5^{20} < 2^{68}$ (Lean~4,
+\texttt{witness1\_gsl\_violation\_int}, \texttt{witness2\_gsl\_violation\_int},
+\texttt{witness3\_faithful\_gsl\_violation\_int}). The CNOT Pauli identities~\eqref{eq:pythagorean_states}
+and partial traces are verified in Lean~4 (\texttt{F3B.DeSitterWitnesses}), and ancilla
+invariance~\eqref{eq:ancilla_inv} transfers~\eqref{eq:w1_val} identically to
+$\sigma_{AB}, \rho_{AB}$. Finally, $\sigma_2, \rho_2$ are $\sigma_x$-conjugate to $\sigma_1, \rho_1$,
+while $\frac{1}{2}(\sigma_1+\sigma_2) = \frac{1}{2}I_2$ and $\frac{1}{2}(\rho_1+\rho_2) = \Ecal_H(\rho_1)$,
+proving joint-convexity failure with the identical negative margin~\eqref{eq:w1_val}.
+\end{proof}
+
+\section{Theorem 4: Nested Semifinite GSL Recovery Floors, Violation Caps, and Many-Body Restoration}
+\label{sec:thm4}
+
+\begin{theorem}[Nested GSL Recovery Floors, Separate-Dressing Violation Cap, and Many-Body Restoration]
+\label{thm:restoration}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{GSL recovery and observable-fluctuation floors for nested semifinite inclusions.}
+Let $\widehat{\Mcal}_1 \subset \widehat{\Mcal}_0$ be any inclusion of semifinite von Neumann algebras
+equipped with a faithful normal semifinite (or finite) trace $\tau$ whose restriction
+$\tau|_{\widehat{\Mcal}_1}$ is semifinite (in particular, this encompasses ambient trace-preserving
+crossed-product horizon-cut inclusions built from half-sided modular inclusions
+in~\cite{AliSuneeta2024,FaulknerSperanza2024}, without requiring a $\psi$-preserving conditional
+expectation on $\Mcal_0$). By the Umegaki--Takesaki theorem~\cite{Takesaki1972},
+there is a unique $\tau$-preserving normal conditional expectation
+$\widehat{E}_1 : \widehat{\Mcal}_0 \to \widehat{\Mcal}_1$. For every normal state
+$\widehat{\omega}$ on $\widehat{\Mcal}_0$ whose density $\widehat{\rho} \in L^1(\widehat{\Mcal}_0, \tau)_+$
+satisfies $\widehat{\rho}|\log\widehat{\rho}| \in L^1(\tau)$ (and likewise for $\widehat{\omega}_1 := \widehat{\omega}|_{\widehat{\Mcal}_1}$),
+the GSL entropy production equals
+$\Delta S_{\mathrm{GSL}}(\widehat{\omega}) := S_{\mathrm{II}}(\widehat{\omega}_1) - S_{\mathrm{II}}(\widehat{\omega})
+= \SAraki_{\widehat{\Mcal}_0}(\widehat{\omega} \| \widehat{\omega}_1 \circ \widehat{E}_1) \ge 0$,
+and obeys the independent Pinsker, fidelity--Fuchs--van~de~Graaf, and binary-POVM observable floors:
+\begin{align}
+\Delta S_{\mathrm{GSL}}(\widehat{\omega}) &\;\ge\; \frac{1}{2}\bigl\|\widehat{\omega} - \widehat{\omega}_1 \circ \widehat{E}_1\bigr\|_1^2, \label{eq:pinsker_floor} \\
+\Delta S_{\mathrm{GSL}}(\widehat{\omega}) &\;\ge\; -2\log F_{\widehat{\Mcal}_0}(\widehat{\omega},\; \widehat{\omega}_1 \circ \widehat{E}_1)
+\;\ge\; \frac{1}{4}\bigl\|\widehat{\omega} - \widehat{\omega}_1 \circ \widehat{E}_1\bigr\|_1^2, \label{eq:fidelity_floor} \\
+\Delta S_{\mathrm{GSL}}(\widehat{\omega}) &\;\ge\; \DKL\!\left(\frac{\widehat{\omega}(\widehat{A}) - a}{b - a} \,\middle\|\, \frac{\widehat{\omega}(\widehat{E}_1(\widehat{A})) - a}{b - a}\right)
+\;\ge\; \frac{2\,\bigl(\widehat{\omega}(\widehat{A} - \widehat{E}_1(\widehat{A}))\bigr)^2}{(b - a)^2} \label{eq:observable_floor}
+\end{align}
+for every self-adjoint $\widehat{A} \in \widehat{\Mcal}_0$ with spectrum in $[a, b]$ ($a < b$).
+
+\item[(b)] \textbf{Universal cap on separate-dressing non-monotonicity and finite-dimensional quadratic rate.}
+Let $\Mcal_1 \subset \Mcal_0$ be \emph{any} inclusion of arbitrary von Neumann algebras (not
+assumed modular-invariant, including half-sided modular inclusions) with faithful normal state
+$\psi_0$ ($\psi_1 := \psi_0|_{\Mcal_1}$), and write
+$\Delta\SAraki_{\mathrm{QFT}}(\Phi) := \SAraki_{\Mcal_0}(\Phi\|\psi_0) - \SAraki_{\Mcal_1}(\Phi_1\|\psi_1) \ge 0$
+directly as the difference of Araki relative entropies (without invoking a Takesaki expectation).
+For any normal state $\Phi$ with finite $\SAraki_{\Mcal_0}(\Phi\|\psi_0)$ and clock
+$g \in L^2([q_0,\infty))$ with finite $\DKL(p_C \| \Exp_{q_0}(\beta))$,
+\begin{equation}
+\label{eq:sep_cap}
+\begin{aligned}
+\Delta S_{\mathrm{sep}}^{(q_0)}(\widehat{\Phi}_g)
+&:= \SII^{(q_0)}(\widehat{\Phi}_g^{(1)}) - \SII^{(q_0)}(\widehat{\Phi}_g^{(0)})
+\;\ge\; \Delta \SAraki_{\mathrm{QFT}}(\Phi) - \chi_{\mathrm{mod}}^{(0)}(p_T; \Phi) \\
+&\;= \SAraki_{\Mcal_0}(\Phi \star p_T \| \psi_0) - \SAraki_{\Mcal_1}(\Phi_1 \| \psi_1)
+\;\ge\; -\chi_{\mathrm{mod}}^{(0)}(p_T; \Phi).
+\end{aligned}
+\end{equation}
+Moreover, when $\Mcal_0 = M_d(\C)$ with modular Hamiltonian $H$, faithful state $\rho$, and clock
+$g \in H^1(\R)$ (equivalently finite second time moment $\int_\R t^2 p_T(t)\,dt = \|g'\|_2^2 < \infty$,
+so that the time variance $\sigma_T(g)^2 := \int_\R (t - \bar{t})^2 p_T(t)\,dt < \infty$ with
+$\bar{t} := \int_\R t p_T(t)\,dt$),
+\begin{equation}
+\label{eq:quad_holevo}
+\chi_{\mathrm{mod}}^{(0)}(p_T; \rho) \;\le\; \frac{1}{2}\,\sigma_T(g)^2\, \bigl\|[H, \rho]\bigr\|_2\, \bigl\|[H, \log\rho]\bigr\|_2.
+\end{equation}
+
+\item[(c)] \textbf{Many-body equipartition and finite-$N$ GSL restoration.}
+Let $\Mcal_0 = M_d(\C)$ with faithful $\sigma$, arbitrary subalgebra $\Mcal_1 \subset \Mcal_0$,
+arbitrary state $\rho$, and clock $g \in L^2([q_0,\infty))$ with finite $\DKL(p_C\|\Exp_{q_0}(\beta))$.
+On $n \ge 1$ i.i.d.\ copies $\Mcal_1^{\otimes n} \subset \Mcal_0^{\otimes n}$,
+\begin{equation}
+\label{eq:hayashi_equipartition}
+0 \;\le\; n\, D(\rho \| \sigma) - D_g(\rho^{\otimes n} \| \sigma^{\otimes n})
+\;\le\; \log\!\binom{n + d - 1}{d - 1}
+\;\le\; (d - 1)\log(n + 1),
+\end{equation}
+so $\lim_{n\to\infty} n^{-1} D_g(\rho^{\otimes n} \| \sigma^{\otimes n}) = D(\rho \| \sigma)$
+for every such clock $g$. Whenever $\Delta\SAraki_{\mathrm{QFT}}(\rho) > 0$, separate-dressing
+monotonicity is strictly restored ($\Delta S_{\mathrm{sep}}^{(q_0)}(\rho^{\otimes n}, g) > 0$) for
+every $n \ge 1$ satisfying
+\begin{equation}
+\label{eq:finite_N_threshold}
+n\, \Delta\SAraki_{\mathrm{QFT}}(\rho) \;>\; \log\!\binom{n + d - 1}{d - 1}.
+\end{equation}
+For Witness~1 of Theorem~\ref{thm:petz_obstruction}(d) ($d=2$, $(r_1,r_2,\varepsilon)=(4/5,1/5,2/5)$),
+\begin{equation}
+\label{eq:ncopy_exact}
+\begin{aligned}
+\DdS(\rho_1^{\otimes n} \| \sigma_1^{\otimes n})
+&= \sum_{j=0}^{n} (R_j - R_{j+1})\, M_j \log M_j, \\
+R_j := \frac{4^{n-j}}{5^n}, \qquad &R_{n+1} := 0, \qquad M_j := \sum_{m=0}^{j} \binom{n}{m},
+\end{aligned}
+\end{equation}
+certifying a sharp sign-flip transition from $\Delta S_{\mathrm{sep}}^{(q_0)}(n=5) \approx -0.035442 < 0$
+to $\Delta S_{\mathrm{sep}}^{(q_0)}(n=6) \approx +0.023140 > 0$, while~\eqref{eq:finite_N_threshold}
+guarantees restoration universally for all $n \ge 25$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Existence and uniqueness of $\widehat{E}_1$ follow from Takesaki's theorem~\cite{Takesaki1972}
+since $\sigma_t^\tau = \mathrm{id}$ and $\tau|_{\widehat{\Mcal}_1}$ is semifinite; the semifinite
+chain rule~\cite[Thm.~5.15]{OhyaPetz1993} yields
+$\Delta S_{\mathrm{GSL}}(\widehat{\omega}) = \SAraki_{\widehat{\Mcal}_0}(\widehat{\omega}\|\widehat{\omega}_1\circ\widehat{E}_1)$.
+Equation~\eqref{eq:pinsker_floor} is Csisz\'ar--Kullback--Pinsker~\cite{HiaiOhyaTsukada1981}. In~\eqref{eq:fidelity_floor},
+$\SAraki(\omega\|\sigma) \ge -2\log F(\omega,\sigma)$ holds by $\alpha=1/2$ R\'enyi monotonicity
+and $-\log F^2 \ge 1 - F^2 \ge \frac{1}{4}\|\omega - \sigma\|_1^2$ by the Fuchs--van~de~Graaf
+inequality (note that the factor $\frac{1}{4}$ is sharp at second order, whereas~\eqref{eq:pinsker_floor}
+attains $\frac{1}{2}$ directly). Equation~\eqref{eq:observable_floor} follows by applying data
+processing to the normal UCP binary POVM $\Phi_B(c_0, c_1) := c_0(\1 - B) + c_1 B$ with
+$B := (\widehat{A} - a\1)/(b-a) \in [0,\1]$ followed by binary Pinsker $\DKL(x\|y) \ge 2(x-y)^2$.
+
+\emph{(b)} Subtracting the self-contained single-algebra sandwich~\eqref{eq:self_contained_clpw} at
+$\Mcal_0$ and $\Mcal_1$ cancels $\DKL(p_C\|\Exp_{q_0}(\beta))$ and yields~\eqref{eq:sep_cap} via
+$\Delta_{\mathrm{CLPW}}^{(1)} \ge 0$ and $\Delta_{\mathrm{CLPW}}^{(0)} \le \chi_{\mathrm{mod}}^{(0)}$.
+For~\eqref{eq:quad_holevo}, by unitary invariance of $\chi_{\mathrm{mod}}^{(0)}$ under $e^{-i\bar{t}H}$,
+assume $\bar{t} = 0$ and write $\rho_t := e^{-itH}\rho e^{itH}$. By Donald's barycenter identity,
+$\chi_{\mathrm{mod}}^{(0)}(p_T; \rho) = \int_\R D(\rho_t \| \rho \star p_T) p_T(t)\,dt \le \int_\R D(\rho_t \| \rho) p_T(t)\,dt$.
+Set $L := \log\rho$ and $k(t) := D(\rho_t \| \rho) = \Tr(\rho(L - e^{itH} L e^{-itH}))$. Then
+$k(0) = 0$, $k'(0) = -i\Tr(\rho[H, L]) = 0$ (since $[\rho, L] = 0$), and
+$k''(s) = \Tr(\rho_s [H, [H, L]]) = -\Tr([H, \rho_s][H, L])$. By Cauchy--Schwarz and unitary
+invariance of $\|\cdot\|_2$, $|k''(s)| \le \|[H, \rho]\|_2 \|[H, \log\rho]\|_2$ for all $s \in \R$,
+so $k(t) = \int_0^t (t - s) k''(s)\,ds \le \frac{1}{2} t^2 \|[H, \rho]\|_2 \|[H, \log\rho]\|_2$.
+Integrating against $p_T(t)\,dt$ gives~\eqref{eq:quad_holevo}.
+
+\emph{(c)} The Hamiltonian $H_n$ of $\sigma^{\otimes n}$ has at most
+$K_n \le \binom{n+d-1}{d-1} \le (n+1)^{d-1}$ distinct eigenvalues (Lean~4, \texttt{binom\_le\_pow}).
+Let $\Pcal_{H_n}$ be spectral pinching onto the eigenspaces of $H_n$. Since
+$\Pcal_{H_n}(\rho^{\otimes n} \star p_T) = \Pcal_{H_n}(\rho^{\otimes n})$ and
+$\Pcal_{H_n}$ preserves $\sigma^{\otimes n}$, Theorem~\ref{thm:nested_gsl}(a) and Hayashi's
+pinching inequality $\rho^{\otimes n} \le K_n \Pcal_{H_n}(\rho^{\otimes n})$~\cite{Hayashi2002,Tomamichel2016}
+give
+$\Delta_{\mathrm{CLPW}}(\rho^{\otimes n}, g) \le \chi_{\mathrm{mod}}(p_T; \rho^{\otimes n}) \le D(\rho^{\otimes n}\|\Pcal_{H_n}(\rho^{\otimes n})) \le \log K_n \le \log\binom{n+d-1}{d-1}$,
+proving~\eqref{eq:hayashi_equipartition}, and~\eqref{eq:sep_cap} then yields~\eqref{eq:finite_N_threshold}.
+For Witness~1, $\sigma_1^{\otimes n}$ has eigenvalues $R_j = 4^{n-j}/5^n$ with multiplicities
+$\binom{n}{j}$ and $A_n = J_{2^n}$, so each layer $P(R_j) J_{2^n} P(R_j) = J_{M_j}$ has sole
+nonzero eigenvalue $M_j = \sum_{m=0}^j \binom{n}{m}$ ($M_n = 2^n$, Lean~4 \texttt{sum\_binom\_eq\_pow2}),
+giving~\eqref{eq:ncopy_exact} and Table~\ref{tab:many_body}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Certified $85$-dps \texttt{mpmath.iv} enclosures (interval width $\le 10^{-83}$) for the
+many-body $n$-copy tensor powers of Witness~1 ($d=2$, $r_1=4/5$, $r_2=1/5$, $\varepsilon=2/5$,
+$\Delta\SAraki_{\mathrm{QFT}} \approx 0.132338216370$, with $\log\binom{n+d-1}{d-1} = \log(n+1)$
+for $d=2$). Peak violation occurs at $n=2$; exact restoration occurs at $n^* = 6$; universal
+Hayashi pinching restoration~\eqref{eq:finite_N_threshold} holds for all $n \ge 25$.}
+\label{tab:many_body}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $\DdS(\rho_1^{\otimes n}\|\sigma_1^{\otimes n})$ & $\DdS(\Ecal_H(\rho_1)^{\otimes n}\|\Ecal_H(\sigma_1)^{\otimes n})$ & $\Delta S_{\mathrm{sep}}^{(q_0)}(n)$ & $n\,\Delta\SAraki_{\mathrm{QFT}} - \log(n+1)$ \\
+\midrule
+1  & $0.277258872224$ & $0.368064207168$ & $-0.090805334945$ & $-0.560808964190$ \\
+2  & $0.617307521700$ & $0.736128414337$ & $-0.118820892637$ & $-0.833935855929$ \\
+3  & $0.992334198379$ & $1.104192621505$ & $-0.111858423127$ & $-0.989279712011$ \\
+4  & $1.390417525758$ & $1.472256828674$ & $-0.081839302916$ & $-1.080085046955$ \\
+5  & $1.804878568320$ & $1.840321035842$ & $-0.035442467522$ & $-1.130068387380$ \\
+6  & $2.231525522086$ & $2.208385243011$ & $+0.023140279075$ & $-1.151880850837$ \\
+7  & $2.667543247018$ & $2.576449450179$ & $+0.091093796838$ & $-1.153074027092$ \\
+8  & $3.110951955595$ & $2.944513657348$ & $+0.166438298247$ & $-1.138518846379$ \\
+24 & $10.624160084411$ & $8.833540972044$ & $+1.790619112367$ & $-0.042758631996$ \\
+25 & $11.105645263819$ & $9.201605179212$ & $+1.904040084607$ & $+0.050358871221$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Quantitative Benchmarks and Verification Architecture}
+\label{sec:verification}
+
+Table~\ref{tab:two_level} records certified $85$-dps \texttt{mpmath.iv} enclosures for the
+two-level empty de Sitter sandwich (Theorem~\ref{thm:layer_cake}(d)), illustrating both the
+Boltzmann thermal-threshold asymmetry between $p \ll 1$ and $1 - p \ll 1$ and its slow logarithmic
+$O(1/\log(1/p))$ approach to $1$ (at $u=1/16$, $p=1/100$, the retention fraction is $0.5177$,
+whereas at $p=99/100$ it drops to $0.0934$, approaching $u = 0.0625$). In parallel, the discrete
+$\GammaDist(2,1)$ quantile DFT sequence of Theorem~\ref{thm:layer_cake}(c)(iii) attains
+$\log d - \DdS(\rho_d\|\sigma_d) = 0.253189$ ($d=4$), $0.285228$ ($d=8$), $0.298045$ ($d=16$),
+$0.305302$ ($d=64$), $0.306720$ ($d=512$), and $0.306825$ ($d=2048$), converging steadily to the
+certified Gumbel ceiling $1 - \log 2 = 0.306852819440\dots$ (width $\le 10^{-86}$).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Certified $85$-dps \texttt{mpmath.iv} enclosures for the two-level empty de Sitter GSL
+sandwich (Theorem~\ref{thm:layer_cake}(d)) at exact rational $u = e^{-\beta\Omega}$ and weight $p$.}
+\label{tab:two_level}
+\begin{tabular}{@{}ccrrrrr@{}}
+\toprule
+$u = e^{-\beta\Omega}$ & $p$ & $\Delta\SAraki_{\mathrm{QFT}}(\Phi\star p_{T,1})$ & $\Delta S_{\mathrm{GSL}}^{(q_0)}(\widehat{\Phi}_{g_1})$ & $\Delta\SAraki_{\mathrm{QFT}}(\Phi)$ & Ratio to LB & Ret.\ frac. \\
+\midrule
+$1/4$  & $1/2$    & $0.130812035941$ & $0.312751514711$ & $0.693147180560$ & $2.390847$ & $0.451205$ \\
+$1/16$ & $1/2$    & $0.031583942402$ & $0.118850227910$ & $0.693147180560$ & $3.762995$ & $0.171465$ \\
+$1/64$ & $1/2$    & $0.007832973283$ & $0.040364493814$ & $0.693147180560$ & $5.153151$ & $0.058234$ \\
+$1/4$  & $1/10$   & $0.064261260004$ & $0.200603575162$ & $0.325082973391$ & $3.121688$ & $0.617084$ \\
+$1/4$  & $9/10$   & $0.064261260004$ & $0.114932024585$ & $0.325082973391$ & $1.788512$ & $0.353547$ \\
+$1/16$ & $1/100$  & $0.002919928427$ & $0.028993068777$ & $0.056001534355$ & $9.929377$ & $0.517719$ \\
+$1/16$ & $99/100$ & $0.002919928427$ & $0.005230015102$ & $0.056001534355$ & $1.791145$ & $0.093391$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All algebraic, matrix, combinatorial, and numerical claims are independently verified in the
+public companion repository
+\url{https://github.com/lluiseriksson/type-ii-crossed-product-gsl-obstructions-lean4} (\texttt{v1.0.0})
+across four layers, with exact scope boundaries recorded in Table~\ref{tab:verification}:
+\begin{enumerate}
+\item \textbf{Layer 1 (Exact $\Q/\Z$ zero-float verifier):} The static auditor \texttt{src/ast\_audit.py}
+confirms \texttt{AST=(0,0,0)} on \texttt{src/verify\_zero\_float.py}, which certifies under
+\texttt{python -O} ($408$ rational Hadamard metric identities, $61$ Taylor coefficients
+$9^k - 8k - 1$, $20$ Gamma curvature cases, the full exact $4\times 4$ Pythagorean CNOT matrix
+algebra, all three integer violation inequalities including the interior faithful witness W3,
+$7$ staircase normalizations, and $248$ binomial bounds).
+\item \textbf{Layer 2 ($85$-dps \texttt{mpmath.iv} certifier and \texttt{pytest -W error}):}
+\texttt{src/hp\_certify.py} generates \texttt{certificates/f3b\_certificates.json} end-to-end in
+directed-rounding interval arithmetic (\texttt{iv.dps = 85}) covering $1 - \log 2$, witnesses
+W1--W3, and Tables~\ref{tab:many_body}--\ref{tab:two_level}, while \texttt{tests/test\_suite.py}
+(double-precision \texttt{numpy}/\texttt{scipy}) verifies continuous-$\R$ fiber quadrature,
+bandlimited GSL blindness, Gumbel pure/mixed bounds and the illustrative untruncated
+$\GammaDist(2,1)$ quantile sequence, Gamma/Gaussian Hessians and curvatures, the $1/(2 r_1)$ limit,
+faithful witness W3, the Pinsker and fidelity--Fuchs--van~de~Graaf floors, the quadratic Holevo
+bound, and \LaTeX-to-JSON consistency.
+\item \textbf{Layer 3 (Pure-\texttt{Init} Lean~4.36.0 integer/polynomial/combinatorial cores):}
+Modules \texttt{F3B.PhiInequality}, \texttt{F3B.DeSitterWitnesses}, and
+\texttt{F3B.PinchingRestoration} compile with \texttt{lake build --wfail} ($0$ warnings, $0$
+\texttt{sorry}, $0$ \texttt{native\_decide}) in GitHub Actions CI, and \texttt{AuditAxioms.lean}
+verifies that all $27$ theorems depend strictly on subsets of \texttt{\{propext, Quot.sound\}}
+(zero \texttt{Classical.choice}).
+\item \textbf{Layer 4 (Exact scope boundary):} Infinite-dimensional operator-algebraic and analytic
+theorems (Theorems~\ref{thm:nested_gsl}--\ref{thm:restoration}) are proved analytically in
+Sections~\ref{sec:thm1}--\ref{sec:thm4}; Lean~4 machine-checks the discrete algebraic, matrix,
+integer-ratio, telescoping-sum, and binomial cores listed in Table~\ref{tab:verification}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact boundary between analytic proofs, $85$-dps interval certificates, and Lean~4.36.0 machine-checked cores.}
+\label{tab:verification}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.37\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+\textbf{Module / Layer} & \textbf{Machine-Checked / Certified Core} & \textbf{Analytic Bridge in Paper} \\
+\midrule
+\texttt{F3B.PhiInequality} (7 thms) & $9^k \ge 8k+1$ ($\forall k\in\N$, strict $k\ge 2$); cleared-denominator polynomial identity for~\eqref{eq:hadamard_identity} \& sign equivalence; $\max(r_1,r_2) > (r_1+r_2)/2$; cleared-denominator linear-arithmetic threshold equivalences for $2I_F > \beta^2$ and $\alpha < 4$ & Series identity for~\eqref{eq:phi_universal_bound}, Fatou's lemma~\eqref{eq:fatou_curv}, boundary-layer Gamma \& Gaussian curvature proofs~\eqref{eq:exact_curv} \\
+\addlinespace
+\texttt{F3B.DeSitterWitnesses} (17 thms) & Exact $4\times 4$ \texttt{Int} matrix algebra of $U_{\mathrm{CNOT}}$, $\sigma_{AB}$, $\rho_{AB}$, Pauli anticommutation, $3$--$4$--$5$ norm, minimal polynomials, partial traces, $P_2 A P_2 = P_2$, $A^2 = 2A$, $2^4 5^{10} < 9^9$, $5^5 < 2^{12}$, $7^7 5^{20} < 2^{68}$, all-$d$ telescoping sum & Monotonicity of $\log$, layer-cake integral~\eqref{eq:layer_cake_formula}, ancilla invariance~\eqref{eq:ancilla_inv} \\
+\addlinespace
+\texttt{F3B.PinchingRestoration} (3 thms) & $\binom{n+d-1}{d-1} \le (n+1)^{d-1}$ ($\forall d, n \in \N$) and $\sum_{j=0}^n \binom{n}{j} = 2^n$ & Hayashi pinching $\rho \le K_n \Pcal_{H_n}(\rho)$,~\eqref{eq:hayashi_equipartition}--\eqref{eq:ncopy_exact} \\
+\addlinespace
+Layer~1 + Layer~2 (\texttt{iv.dps=85}) & Exact $\Q/\Z$ witness checks (\texttt{AST=(0,0,0)}); $85$-dps enclosures of $1-\log 2$, W1--W3, Tables~\ref{tab:many_body}--\ref{tab:two_level}; continuous-$\R$ quadrature \& Hessian checks & General Type $\mathrm{III}_1$/$\mathrm{II}$ UCP factorization, Gumbel Gibbs bound, Arveson spectrum, Poisson kernel \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Open Problems}
+\label{sec:discussion}
+
+Our analysis delineates three distinct structural regimes governing generalized entropy and
+monotonicity in modular crossed products. First, inside any ambient nested trace-preserving
+semifinite inclusion $\widehat{\Mcal}_1 \subset \widehat{\Mcal}_0$ (which encompasses the
+horizon-cut crossed-product constructions built from half-sided modular inclusions
+in~\cite{AliSuneeta2024,FaulknerSperanza2024}), GSL monotonicity holds unconditionally with
+explicit Pinsker, fidelity--Fuchs--van~de~Graaf, and binary-POVM recovery floors
+(Theorem~\ref{thm:restoration}(a)). Second, when the underlying matter inclusion
+$\Mcal_1 \subset \Mcal_0$ is modular-invariant ($\sigma_t^\psi(\Mcal_1) = \Mcal_1$, admitting a
+Takesaki expectation $E_1$), the commuting UCP factorization $\Dcal_g \circ \Ccal_{q_0} = \Tcal_{p_T}$
+establishes the exact two-sided GSL attenuation sandwich showing that finite observer energy
+fluctuations never amplify the GSL jump and can extinguish it entirely when the observer's energy
+bandwidth lies below the excitation's Arveson modular gap (Theorem~\ref{thm:nested_gsl}(b)--(c)).
+Third, when arbitrary non-modular-invariant subalgebras are dressed separately by each algebra's
+own modular flow, the induced divergence $D_g$ breaks Petz operator monotonicity across every
+boundary-jump, high-Fisher-precision ($I_F(p_C) > \beta^2/2$), and finite-thermal-MGF clock
+(Theorem~\ref{thm:petz_obstruction}), yet for the empty de Sitter clock its deficit below
+$\rho$-eigenbasis pinching is universally bounded by the exact sharp Gumbel constant $1 - \log 2$
+(Theorem~\ref{thm:layer_cake}(c)), and separate-dressing non-monotonicity is universally capped by
+$-\chi_{\mathrm{mod}}^{(0)}(p_T;\Phi)$ and vanishes at rate $O((\log n)/n)$ in the many-body
+limit (Theorem~\ref{thm:restoration}(b)--(c)).
+
+Four sharp open problems emerge directly from these results. First, does the pure-state Gumbel
+fidelity bound $\DdS(\rho\|\sigma) \ge -2\log F(\rho, \sigma) - (1 - \log 2)$ of
+Theorem~\ref{thm:layer_cake}(c)(i) extend verbatim to all mixed states $\rho$ (supported by our
+adversarial numerical evidence in $d \le 6$, though~\eqref{eq:gumbel_mixed} establishes the
+companion $\rho$-eigenbasis bound directly)? Second, for two-sided heavy-tailed real-analytic
+clocks such as $p_C(q) = \frac{a}{\pi}\operatorname{sech}(aq)$ ($a < \beta$) or wide Cauchy
+distributions where $I_F(p_C) < \beta^2/2$ (and numerically $f_g(t) < (t+1)/2$ across all tested
+$t \neq 1$), does $f_g$ ever become globally operator monotone in Loewner's sense? Third, can the
+de Sitter layer-cake divergence $\DdS$ and its universal Gumbel constant $1 - \log 2$ be formulated
+directly in infinite-dimensional Type $\mathrm{III}_1$ factors via Haagerup's non-commutative
+$L^p$-spaces and Connes's spatial derivative? Fourth, can an analogous two-sided non-asymptotic
+attenuation sandwich and spectral-bandwidth dichotomy (extending Theorem~\ref{thm:nested_gsl}(b)--(c))
+be established directly for half-sided modular horizon-cut inclusions
+($\sigma_t^\psi(\Mcal_1) \subset \Mcal_1$ for $t \le 0$), where no $\psi$-preserving conditional
+expectation exists on $\Mcal_0$?
+
+\paragraph{AI Assistance Disclosure.}
+This research was directed, verified, and authored by Lluis Eriksson, with computational
+exploration, symbolic derivation, \LaTeX{} drafting, and Lean~4.36.0 proof engineering assisted
+by Google Antigravity autonomous research tools. All formal certificates, interval bounds, and
+Lean~4 proof artifacts are publicly archived for independent verification.
+
+\begin{thebibliography}{99}
+
+\bibitem{Witten2022}
+E.~Witten,
+\emph{Gravity and the crossed product},
+JHEP \textbf{10} (2022), 008, arXiv:2112.12828.
+
+\bibitem{CLPW2022}
+V.~Chandrasekaran, R.~Longo, G.~Penington, and E.~Witten,
+\emph{An algebra of observables for de Sitter space},
+JHEP \textbf{02} (2023), 082, arXiv:2206.10780.
+
+\bibitem{CPW2022}
+V.~Chandrasekaran, G.~Penington, and E.~Witten,
+\emph{Large $N$ algebras and generalized entropy},
+JHEP \textbf{04} (2023), 009, arXiv:2209.10454.
+
+\bibitem{JSS2023}
+K.~Jensen, J.~Sorce, and A.~J.~Speranza,
+\emph{Generalized entropy for general subregions in quantum gravity},
+JHEP \textbf{12} (2023), 020, arXiv:2306.01837.
+
+\bibitem{AliAhmadJefferson2023}
+S.~Ali~Ahmad and R.~Jefferson,
+\emph{Crossed product algebras and generalized entropy for subregions},
+SciPost Phys.\ Core \textbf{7} (2024), 020, arXiv:2306.07323.
+
+\bibitem{KFLS2023}
+J.~Kudler-Flam, S.~Leutheusser, and G.~Satishchandran,
+\emph{Generalized black hole entropy is von Neumann entropy},
+Phys.\ Rev.\ D \textbf{111} (2025), 025013, arXiv:2309.15897.
+
+\bibitem{AliSuneeta2024}
+M.~Ali and V.~Suneeta,
+\emph{A local generalized second law in crossed product constructions},
+Phys.\ Rev.\ D \textbf{111} (2025), 024015, arXiv:2404.00718.
+
+\bibitem{FaulknerSperanza2024}
+T.~Faulkner and A.~J.~Speranza,
+\emph{Gravitational algebras and the generalized second law},
+JHEP \textbf{11} (2024), 099, arXiv:2405.00847.
+
+\bibitem{FJLRW2024}
+C.~J.~Fewster, D.~W.~Janssen, L.~D.~Loveridge, K.~Rejzner, and J.~Waldron,
+\emph{Quantum reference frames, measurement schemes and the type of local algebras in quantum field theory},
+arXiv:2403.11973 (2024).
+
+\bibitem{DEHK2024}
+J.~De~Vuyst, S.~Eccles, P.~A.~H\"ohn, and J.~Kirklin,
+\emph{Gravitational entropy is observer-dependent},
+arXiv:2405.00114 (2024).
+
+\bibitem{Eriksson2026F3}
+L.~Eriksson,
+\emph{Exact non-asymptotic entropy sandwich for Type $\mathrm{II}_1$ crossed products, de Sitter Bogomol'nyi constant, relativistic clock dispersion bounds, and Page--Wootters multi-tick rigidity},
+AIRR.SCIENCE record \texttt{ARR-2026-0N2TAJ6E0X876A57} (2026).
+
+\bibitem{Frenkel2023}
+P.~E.~Frenkel,
+\emph{Integral formula for quantum relative entropy implies data processing inequality},
+Quantum \textbf{7} (2023), 1102, arXiv:2208.12194.
+
+\bibitem{Jencova2023}
+A.~Jen\v{c}ov\'a,
+\emph{Recoverability of quantum channels via hypothesis testing},
+Lett.\ Math.\ Phys.\ \textbf{114} (2024), 31, arXiv:2303.11707.
+
+\bibitem{HircheTomamichel2023}
+C.~Hirche and M.~Tomamichel,
+\emph{Quantum R\'enyi and $f$-divergences from integral representations},
+Commun.\ Math.\ Phys.\ \textbf{405} (2024), 208, arXiv:2306.12343.
+
+\bibitem{Takesaki1972}
+M.~Takesaki,
+\emph{Conditional expectations in von Neumann algebras},
+J.\ Funct.\ Anal.\ \textbf{9} (1972), 306--321.
+
+\bibitem{Takesaki1973}
+M.~Takesaki,
+\emph{Duality for crossed products and the structure of von Neumann algebras of type $\mathrm{III}$},
+Acta Math.\ \textbf{131} (1973), 249--310.
+
+\bibitem{Haagerup1978}
+U.~Haagerup,
+\emph{On the dual weights for crossed products of von Neumann algebras I},
+Math.\ Scand.\ \textbf{43} (1978), 99--118.
+
+\bibitem{Arveson1974}
+W.~Arveson,
+\emph{On groups of automorphisms of operator algebras},
+J.\ Funct.\ Anal.\ \textbf{15} (1974), 217--243.
+
+\bibitem{Araki1976}
+H.~Araki,
+\emph{Relative entropy of states of von Neumann algebras},
+Publ.\ Res.\ Inst.\ Math.\ Sci.\ \textbf{11} (1976), 809--833.
+
+\bibitem{Uhlmann1977}
+A.~Uhlmann,
+\emph{Relative entropy and the Wigner--Yanase--Dyson--Lieb concavity in an interpolation theory},
+Commun.\ Math.\ Phys.\ \textbf{54} (1977), 21--32.
+
+\bibitem{Petz1986}
+D.~Petz,
+\emph{Sufficient subalgebras and the relative entropy of states of a von Neumann algebra},
+Commun.\ Math.\ Phys.\ \textbf{105} (1986), 123--131.
+
+\bibitem{OhyaPetz1993}
+M.~Ohya and D.~Petz,
+\emph{Quantum Entropy and Its Use},
+Springer, Berlin (1993).
+
+\bibitem{Petz1996}
+D.~Petz,
+\emph{Monotone metrics on matrix spaces},
+Linear Algebra Appl.\ \textbf{244} (1996), 81--96.
+
+\bibitem{HiaiOhyaTsukada1981}
+F.~Hiai, M.~Ohya, and M.~Tsukada,
+\emph{Sufficiency, KMS condition and relative entropy in von Neumann algebras},
+Pacific J.\ Math.\ \textbf{96} (1981), 99--109.
+
+\bibitem{Hayashi2002}
+M.~Hayashi,
+\emph{Optimal sequence of quantum measurements in the sense of Stein's lemma in quantum hypothesis testing},
+J.\ Phys.\ A \textbf{35} (2002), 10759--10773.
+
+\bibitem{Tomamichel2016}
+M.~Tomamichel,
+\emph{Quantum Information Processing with Finite Resources: Mathematical Foundations},
+Springer, Cham (2016).
+
+\end{thebibliography}
+
+\end{document}
